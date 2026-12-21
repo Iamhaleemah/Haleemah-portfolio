@@ -69,3 +69,6 @@ html[data-theme=dark] .dk-i:hover{background:#FFFFFF1F!important;color:#F0A6BD!i
   .dk-i svg{width:16px;height:16px}
 }
 @media (max-width:359px){.dk-i[aria-label=WhatsApp]{display:none}}
+/* project frames (Habiba-style): flat 8px frames, media sits whole inside */
+.pf{transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.card:active .pf{transform:scale(.99)}
