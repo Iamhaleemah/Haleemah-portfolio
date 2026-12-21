@@ -4,3 +4,4 @@ html{background:#FFFFFF}html[data-theme=dark]{background:#060606;color-scheme:da
 .ic-dark{display:none}html[data-theme=dark] .ic-dark{display:contents}html[data-theme=dark] .ic-light{display:none}.ic-light{display:contents}
 .svc[aria-selected=true]{color:var(--ink)!important}.svc[aria-selected=true]>span{opacity:1!important}
 #cursor.on{opacity:1!important}
+@font-face{font-family:"Alex Brush";src:url("fonts/AlexBrush-Regular.ttf") format("truetype");font-display:swap}
