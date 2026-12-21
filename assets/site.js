@@ -36,3 +36,25 @@
 (function(){var f=document.querySelectorAll('details.fq');f.forEach(function(d){d.addEventListener('toggle',function(){if(d.open)f.forEach(function(o){if(o!==d)o.open=false})})});})();
 (function(){document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var t=b.dataset.copy,o=b.textContent;function done(){b.textContent='Copied!';setTimeout(function(){b.textContent=o},1600)}
 if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,function(){});else{var i=document.createElement('textarea');i.value=t;document.body.appendChild(i);i.select();try{document.execCommand('copy');done()}catch(e){}i.remove()}})})})();
+/* scroll animation: smooth scroll, progress bar, staggered reveals, footer parallax */
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var sp=document.getElementById('sp'),wm=document.querySelector('.wm-box'),foot=document.querySelector('footer');
+  function onScroll(){
+    var y=window.scrollY,max=document.documentElement.scrollHeight-window.innerHeight;
+    if(sp)sp.style.transform='scaleX('+(max>0?Math.min(1,y/max):0)+')';
+    if(wm&&foot&&!reduce){var r=foot.getBoundingClientRect(),p=Math.max(0,Math.min(1,(window.innerHeight-r.top)/(r.height+window.innerHeight*.3)));wm.style.setProperty('--wy',((1-p)*90).toFixed(1)+'px');}
+  }
+  if(!reduce&&window.Lenis){
+    var lenis=new Lenis({lerp:.09,smoothWheel:true,anchors:true});
+    lenis.on('scroll',onScroll);
+    (function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(performance.now());
+  }else window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+  if(reduce||!('IntersectionObserver' in window))return;
+  var groups=['#work .card','.pj','.fq','#experience .row','.svc-list','.mq','#kind .kw','.ft-top > *','#services [data-picture-slot]','header'];
+  var els=[];
+  groups.forEach(function(sel){var list=document.querySelectorAll(sel);list.forEach(function(el,i){if(el.classList.contains('sr'))return;el.classList.add('sr');el.style.setProperty('--sd',(Math.min(i,5)*0.08)+'s');els.push(el);});});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('sr-in');io.unobserve(e.target);}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  els.forEach(function(el){io.observe(el)});
+})();
