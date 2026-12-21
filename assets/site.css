@@ -9,21 +9,13 @@ html{background:#FFFFFF}html[data-theme=dark]{background:#060606;color-scheme:da
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 nav[aria-label="Main"]{bottom:calc(18px + env(safe-area-inset-bottom))!important}
-@media (max-width:480px){
-  nav[aria-label="Main"]{bottom:calc(10px + env(safe-area-inset-bottom))!important;max-width:calc(100vw - 16px);padding:4px!important;gap:0!important;font-size:13px!important}
-  nav[aria-label="Main"]>a:not([aria-label]),nav[aria-label="Main"]>a.pbtn{padding:0 9px!important;min-height:40px!important}
-  nav[aria-label="Main"] [aria-label]{width:34px!important;min-height:40px!important}
-  nav[aria-label="Main"]>[aria-hidden="true"]{margin:0 2px!important}
-}
-@media (max-width:350px){nav[aria-label="Main"] a[aria-label="WhatsApp"]{display:none!important}}
+
 @media (hover:none){#cursor{display:none!important}}
 @media (max-width:700px){.wm{font-size:20vw!important;bottom:-.16em!important}.cpy{top:14px;bottom:auto!important}}
 
 /* hi! sticker pinned to the wordmark */
 .wm .hi-stk{position:absolute;left:-.07em;top:.08em;width:.3em;pointer-events:auto;scale:1!important}
 .wm .hi-stk svg{display:block;width:100%;height:auto}
-/* dock: glassy, always visible */
-.dock{transition:transform .45s cubic-bezier(.23,1,.32,1),opacity .3s,background .4s!important;-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);background:color-mix(in srgb,var(--bg) 78%,transparent)!important}
 /* About page on phones: intro first, photos fanned like a hand of prints */
 @media (max-width:700px){
   .about-stage{height:auto!important;display:grid;grid-template-areas:"copy" "fan";justify-items:center;padding:0 0 72px}
@@ -51,3 +43,28 @@ nav[aria-label="Main"]{bottom:calc(18px + env(safe-area-inset-bottom))!important
 .chip:focus-visible{outline:2px solid #D0577F;outline-offset:2px}
 .pj{animation:pjin .5s cubic-bezier(.23,1,.32,1) both}@keyframes pjin{from{opacity:0;transform:translateY(12px)}}
 @media (prefers-reduced-motion:reduce){.pj{animation:none}}
+
+/* dock menu: dark pill, round logo, white pill for socials + theme */
+.dk{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:40;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;background:#060606;color:#FFFFFF;box-shadow:0 18px 36px -16px #00000080,inset 0 0 0 1px #FFFFFF14;font-size:14px;white-space:nowrap;max-width:calc(100vw - 16px);box-sizing:border-box}
+html[data-theme=dark] .dk{background:#1A1A1A;box-shadow:0 18px 36px -16px #000000,inset 0 0 0 1px #FFFFFF1F}
+.dk-logo{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#FFFFFF;color:#390C0C;text-decoration:none;font:400 26px/1 'Alex Brush',cursive;transition:transform .5s cubic-bezier(.34,1.56,.64,1),background .25s}
+.dk-logo span{translate:1px 2px}
+.dk-logo:hover{transform:rotate(-12deg) scale(1.06);background:#F0A6BD}
+.dk-links{display:flex;align-items:center}
+.dk-l{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;color:#FFFFFFB3;text-decoration:none;transition:color .25s}
+.dk-l:hover,.dk-l[aria-current=page]{color:#FFFFFF!important}
+.dk-l[aria-current=page]{font-weight:500}
+.dk-pill{display:flex;align-items:center;gap:2px;margin-left:4px;padding:2px;border-radius:999px;background:#FFFFFF;color:#060606}
+.dk-i{display:inline-grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:transparent;color:#060606;cursor:pointer;text-decoration:none;transition:background .2s,color .2s}
+.dk-i:hover{background:#F6F6F6!important;color:#390C0C!important}
+.dk-i svg{width:18px;height:18px}
+.dk a:focus-visible,.dk button:focus-visible{outline:2px solid #F0A6BD;outline-offset:2px}
+@media (max-width:480px){
+  .dk{bottom:calc(10px + env(safe-area-inset-bottom));gap:0;padding:5px;font-size:13px}
+  .dk-logo{width:36px;height:36px;font-size:23px}
+  .dk-l{padding:0 8px;min-height:36px}
+  .dk-pill{margin-left:2px}
+  .dk-i{width:31px;height:31px}
+  .dk-i svg{width:16px;height:16px}
+}
+@media (max-width:359px){.dk-i[aria-label=WhatsApp]{display:none}}
