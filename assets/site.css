@@ -72,16 +72,7 @@ html[data-theme=dark] .dk-i:hover{background:#FFFFFF1F!important;color:#F0A6BD!i
 /* project frames (Habiba-style): flat 8px frames, media sits whole inside */
 .pf{transition:transform .16s cubic-bezier(.23,1,.32,1)}
 .card:active .pf{transform:scale(.99)}
-/* how I work */
-.hw-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
-.hw{position:relative;padding:22px 22px 26px;border-radius:16px;background:var(--tile);border:1px solid var(--line);transition:transform .5s cubic-bezier(.34,1.56,.64,1),border-color .3s}
-.hw:hover{transform:translateY(-4px) rotate(-.6deg);border-color:#D0577F66}
-.hw-n{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:12px;font-weight:500;color:#D0577F}
-.hw h3{margin:18px 0 8px;font-size:22px;font-weight:500;letter-spacing:-.03em}
-.hw p{margin:0;font-size:14px;line-height:1.6;color:var(--ink2)}
-.in .hw{animation:grow .9s cubic-bezier(.175,.885,.327,1.41) both}.in .hw:nth-child(2){animation-delay:.08s}.in .hw:nth-child(3){animation-delay:.16s}.in .hw:nth-child(4){animation-delay:.24s}
-@media (prefers-reduced-motion:reduce){.in .hw{animation:none}.hw{transition:none}}
-/* FAQ: folder-tab accordion */
+/* How I work: folder-tab accordion */
 .fq-wrap{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px 64px;align-items:start}
 .fq-side{position:sticky;top:40px}
 .fq-label{display:flex;align-items:center;gap:8px;margin:0 0 18px;font-size:14px;font-weight:500;color:#D0577F}
