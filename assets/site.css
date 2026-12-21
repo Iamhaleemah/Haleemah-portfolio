@@ -24,12 +24,19 @@ nav[aria-label="Main"]{bottom:calc(18px + env(safe-area-inset-bottom))!important
 .wm .hi-stk svg{display:block;width:100%;height:auto}
 /* dock: glassy, always visible */
 .dock{transition:transform .45s cubic-bezier(.23,1,.32,1),opacity .3s,background .4s!important;-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);background:color-mix(in srgb,var(--bg) 78%,transparent)!important}
-/* About page on phones: copy first, photos as a tidy scattered grid */
+/* About page on phones: intro first, photos fanned like a hand of prints */
 @media (max-width:700px){
-  .about-stage{height:auto!important;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0 20px 24px;align-items:start}
-  .about-copy{position:relative!important;inset:auto!important;grid-column:1/-1;order:-1;margin:8px 0 28px}
-  .about-stage .pc{position:relative!important;left:auto!important;top:auto!important;transform:none!important}
-  .about-stage .pc [data-picture-slot]{width:100%!important;height:auto!important;aspect-ratio:4/5}
+  .about-stage{height:auto!important;display:grid;grid-template-areas:"copy" "fan";justify-items:center;padding:0 0 72px}
+  .about-copy{position:relative!important;inset:auto!important;grid-area:copy;margin:8px 20px 36px}
+  .about-stage .pc{grid-area:fan;position:relative!important;left:auto!important;top:auto!important;width:min(31vw,140px);transition:transform .5s cubic-bezier(.34,1.56,.64,1)!important}
+  .about-stage .pc .pcf{animation:none;transform:none!important}
+  .about-stage .pc [data-picture-slot]{width:100%!important;height:auto!important;aspect-ratio:4/5;border:4px solid var(--bg)}
   .about-stage .pc-x{display:none!important}
-  .wm .hi-stk{width:54px;left:-30px;top:-18px}
+  .about-stage .m1{transform:translate(-21vw,24px) rotate(-15deg)!important;z-index:1!important}
+  .about-stage .m2{transform:translate(-12.5vw,8px) rotate(-9deg)!important;z-index:2!important}
+  .about-stage .m3{transform:translate(-4.2vw,0) rotate(-3deg)!important;z-index:3!important}
+  .about-stage .m4{transform:translate(4.2vw,0) rotate(3deg)!important;z-index:4!important}
+  .about-stage .m5{transform:translate(12.5vw,8px) rotate(9deg)!important;z-index:5!important}
+  .about-stage .m6{transform:translate(21vw,24px) rotate(15deg)!important;z-index:6!important}
+  .about-stage .pc:hover,.about-stage .pc:active{z-index:9!important;translate:0 -18px}
 }
