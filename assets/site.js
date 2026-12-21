@@ -1,0 +1,28 @@
+(function(){
+  var root=document.getElementById('root'), html=document.documentElement;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  // theme
+  function applyTheme(){var d=html.dataset.theme==='dark';root.dataset.dark=d;document.querySelectorAll('[data-theme-toggle]').forEach(function(b){b.setAttribute('aria-pressed',d);b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode')});}
+  document.querySelectorAll('[data-theme-toggle]').forEach(function(b){b.addEventListener('click',function(){var d=html.dataset.theme!=='dark';if(d)html.dataset.theme='dark';else delete html.dataset.theme;try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}applyTheme();});});
+  applyTheme();
+  // clock
+  function tick(){var t=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});document.querySelectorAll('[data-time]').forEach(function(e){e.textContent=t});}
+  tick();setInterval(tick,30000);
+  // cursor pill
+  var cur=document.getElementById('cursor'),mx=0,my=0,cx=0,cy=0,hover=false,about=document.getElementById('aboutStage');
+  document.addEventListener('mousemove',function(e){mx=e.clientX+16;my=e.clientY+16;
+    if(about&&!reduce.matches){var r=about.getBoundingClientRect();if(e.clientY>r.top&&e.clientY<r.bottom){about.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5).toFixed(3));about.style.setProperty('--my',((e.clientY-r.top)/r.height-.5).toFixed(3));}}});
+  document.querySelectorAll('[data-cursor]').forEach(function(a){a.addEventListener('mouseenter',function(){hover=true;cur&&cur.classList.add('on')});a.addEventListener('mouseleave',function(){hover=false;cur&&cur.classList.remove('on')});});
+  if(cur)(function loop(){var k=reduce.matches?1:.22;cx+=(mx-cx)*k;cy+=(my-cy)*k;cur.style.transform='translate3d('+cx+'px,'+cy+'px,0) rotate('+(hover?-6:0)+'deg)';requestAnimationFrame(loop);})();
+  // reveals
+  var rv=document.querySelectorAll('[data-reveal]');
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.1});rv.forEach(function(el){io.observe(el)});}else rv.forEach(function(el){el.classList.add('in')});
+  // services
+  var svc=document.querySelectorAll('[data-svc]'),txt=document.querySelector('[data-svc-text]');
+  function pick(b){svc.forEach(function(x){x.setAttribute('aria-selected',x===b)});if(txt)txt.textContent=b.dataset.text;}
+  svc.forEach(function(b){b.addEventListener('click',function(){pick(b)});b.addEventListener('mouseenter',function(){pick(b)});});
+  if(svc.length)pick(svc[0]);
+  // kind-word hearts (copies stay in sync)
+  document.querySelectorAll('[data-like]').forEach(function(b){b.addEventListener('click',function(){var j=b.dataset.like,on=b.dataset.on!=='true';
+    document.querySelectorAll('[data-like="'+j+'"]').forEach(function(x){x.dataset.on=on;x.setAttribute('aria-pressed',on);x.setAttribute('aria-label',on?'Unlike this kind word':'Like this kind word');var p=x.querySelector('path');if(p)p.setAttribute('fill',on?'#D0577F':'none');});});});
+})();
