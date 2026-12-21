@@ -11,7 +11,7 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 nav[aria-label="Main"]{bottom:calc(18px + env(safe-area-inset-bottom))!important}
 
 @media (hover:none){#cursor{display:none!important}}
-@media (max-width:700px){.wm{font-size:20vw!important;bottom:-.16em!important}.cpy{top:14px;bottom:auto!important}}
+@media (max-width:700px){.wm{font-size:24vw!important;bottom:-.2em!important}.cpy{top:14px;bottom:auto!important}}
 
 /* hi! sticker pinned to the wordmark */
 .wm .hi-stk{position:absolute;left:-.07em;top:.08em;width:.3em;pointer-events:auto;scale:1!important}
@@ -124,3 +124,12 @@ html[data-theme=dark] .fq-a{background:#2A1219;border-color:#5C2A38;color:#FFFFF
 .ft-cta :focus-visible{outline:2px solid #D0577F;outline-offset:2px}
 @media (max-width:760px){.ft-top{grid-template-columns:minmax(0,1fr)}.ft-cta{transform:none}.ft-mail{font-size:14px}}
 @media (prefers-reduced-motion:reduce){.ft-cta,.ft-arr{transition:none}}
+
+.ft-quote{margin:0;max-width:560px;font-size:clamp(26px,3vw,40px);line-height:1.15}
+.wm-box{height:clamp(170px,30vw,460px)!important}
+.ft-lilies{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.ft-lilies{opacity:.6}.ft-lilies svg{position:absolute;transform:rotate(var(--r));filter:saturate(.8);animation:ftsway 9s ease-in-out infinite}
+.ft-lilies svg:nth-child(2n){animation-delay:-3s}.ft-lilies svg:nth-child(3n){animation-delay:-6s}
+@keyframes ftsway{50%{transform:rotate(calc(var(--r) + 8deg)) translateY(-6px)}}
+@media (max-width:700px){.ft-lilies svg{scale:.6}}
+@media (prefers-reduced-motion:reduce){.ft-lilies svg{animation:none}}
