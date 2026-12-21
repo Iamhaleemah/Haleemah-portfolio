@@ -26,3 +26,9 @@
   document.querySelectorAll('[data-like]').forEach(function(b){b.addEventListener('click',function(){var j=b.dataset.like,on=b.dataset.on!=='true';
     document.querySelectorAll('[data-like="'+j+'"]').forEach(function(x){x.dataset.on=on;x.setAttribute('aria-pressed',on);x.setAttribute('aria-label',on?'Unlike this kind word':'Like this kind word');var p=x.querySelector('path');if(p)p.setAttribute('fill',on?'#D0577F':'none');});});});
 })();
+(function(){
+  var chips=document.querySelectorAll('[data-filter]'),cards=document.querySelectorAll('.pj');if(!chips.length)return;
+  chips.forEach(function(c){c.addEventListener('click',function(){var f=c.dataset.filter;
+    chips.forEach(function(x){x.setAttribute('aria-pressed',x===c)});
+    cards.forEach(function(k){var show=f==='all'||k.dataset.type===f;k.hidden=!show;if(show){k.style.animation='none';k.offsetHeight;k.style.animation='';}});});});
+})();
