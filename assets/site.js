@@ -33,3 +33,4 @@
     cards.forEach(function(k){var show=f==='all'||k.dataset.type===f;k.hidden=!show;if(show){k.style.animation='none';k.offsetHeight;k.style.animation='';}});});});
 })();
 (function(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video.pv').forEach(function(v){v.removeAttribute('autoplay');v.pause()});})();
+(function(){var f=document.querySelectorAll('details.fq');f.forEach(function(d){d.addEventListener('toggle',function(){if(d.open)f.forEach(function(o){if(o!==d)o.open=false})})});})();
