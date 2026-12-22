@@ -194,9 +194,9 @@ html[data-theme=dark] .fq-a{background:#2A1219;border-color:#5C2A38;color:#FFFFF
 
 .fl-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 14px;margin-top:26px;align-items:start}
 .fl-grid figure{margin:0;min-width:0}
-.fl-grid img{display:block;width:100%;height:auto;border-radius:20px;border:1px solid var(--line);background:var(--tile)}
+.fl-grid img{display:block;width:100%;height:auto}
 .fl-grid figcaption{margin-top:8px;font-size:12px;color:var(--ink2)}
 .fl-grid.wide{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
 .fl-grid.wide a{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--tile)}
 .fl-grid.wide img{border:0;border-radius:0}
-@media (max-width:640px){.fl-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.fl-grid img{border-radius:14px}.fl-grid.wide{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.fl-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.fl-grid.wide{grid-template-columns:minmax(0,1fr)}}
