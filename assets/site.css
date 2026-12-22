@@ -190,4 +190,11 @@ html[data-theme=dark] .fq-a{background:#2A1219;border-color:#5C2A38;color:#FFFFF
 .fl-strip figcaption{margin-top:8px;font-size:12px;color:var(--ink2)}
 
 .fl-strip figure{contain:layout paint}
-.fl{content-visibility:auto;contain-intrinsic-size:auto 900px}
+
+.anim-off,.anim-off *{animation-play-state:paused!important}
+@media (hover:none),(pointer:coarse){
+.cam-wrap .gl{filter:none!important}
+.ft-lilies svg{animation:none!important}
+.fl-strip{scroll-snap-type:none}
+#cursor{display:none!important}
+}

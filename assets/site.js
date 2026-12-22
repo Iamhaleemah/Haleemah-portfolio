@@ -13,7 +13,10 @@
   document.addEventListener('mousemove',function(e){mx=e.clientX+16;my=e.clientY+16;
     if(about&&!reduce.matches){var r=about.getBoundingClientRect();if(e.clientY>r.top&&e.clientY<r.bottom){about.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5).toFixed(3));about.style.setProperty('--my',((e.clientY-r.top)/r.height-.5).toFixed(3));}}});
   document.querySelectorAll('[data-cursor]').forEach(function(a){a.addEventListener('mouseenter',function(){hover=true;cur&&cur.classList.add('on')});a.addEventListener('mouseleave',function(){hover=false;cur&&cur.classList.remove('on')});});
-  if(cur)(function loop(){var k=reduce.matches?1:.22;cx+=(mx-cx)*k;cy+=(my-cy)*k;cur.style.transform='translate3d('+cx+'px,'+cy+'px,0) rotate('+(hover?-6:0)+'deg)';requestAnimationFrame(loop);})();
+  /* cursor pill: only on mouse devices, and the loop sleeps once the pill has caught up */
+  var fine=window.matchMedia('(hover: hover) and (pointer: fine)').matches,running=false;
+  function loop(){var k=reduce.matches?1:.22;cx+=(mx-cx)*k;cy+=(my-cy)*k;cur.style.transform='translate3d('+cx+'px,'+cy+'px,0) rotate('+(hover?-6:0)+'deg)';if(Math.abs(mx-cx)+Math.abs(my-cy)>.3)requestAnimationFrame(loop);else running=false;}
+  if(cur&&fine)window.addEventListener('pointermove',function(){if(!running){running=true;requestAnimationFrame(loop);}},{passive:true});
   // reveals
   var rv=document.querySelectorAll('[data-reveal]');
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.1});rv.forEach(function(el){io.observe(el)});}else rv.forEach(function(el){el.classList.add('in')});
@@ -39,6 +42,7 @@ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeT
 /* scroll animation: smooth scroll, progress bar, staggered reveals, footer parallax */
 (function(){
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var touch=window.matchMedia('(hover: none), (pointer: coarse)').matches;
   var sp=document.getElementById('sp'),wm=document.querySelector('.wm-box'),foot=document.querySelector('footer');
   /* geometry is measured once (and on resize), never inside the scroll handler, to avoid layout thrash */
   var vh=0,max=0,fTop=0,fH=0,lastP=-1,lastWy='';
@@ -46,15 +50,16 @@ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeT
   function onScroll(){
     var y=window.scrollY,p=max>0?Math.min(1,y/max):0;
     if(sp&&p!==lastP){sp.style.transform='scaleX('+p.toFixed(4)+')';lastP=p;}
-    if(wm&&foot&&!reduce&&y+vh>fTop){var q=Math.max(0,Math.min(1,(y+vh-fTop)/(fH+vh*.3))),wy=((1-q)*90).toFixed(1)+'px';if(wy!==lastWy){wm.style.setProperty('--wy',wy);lastWy=wy;}}
+    if(wm&&foot&&!reduce&&!touch&&y+vh>fTop){var q=Math.max(0,Math.min(1,(y+vh-fTop)/(fH+vh*.3))),wy=((1-q)*90).toFixed(1)+'px';if(wy!==lastWy){wm.style.setProperty('--wy',wy);lastWy=wy;}}
   }
   measure();window.addEventListener('resize',function(){measure();onScroll();});window.addEventListener('load',measure);
   if('ResizeObserver' in window)new ResizeObserver(function(){measure();}).observe(document.body);
-  if(!reduce&&window.Lenis){
+  /* phones and tablets keep their own native scrolling (fastest, esp. Firefox on Android); smooth scroll is for mouse wheels only */
+  if(!reduce&&!touch&&window.Lenis){
     var lenis=new Lenis({lerp:.1,smoothWheel:true,anchors:true});
     lenis.on('scroll',onScroll);
     (function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(performance.now());
-  }else window.addEventListener('scroll',onScroll,{passive:true});
+  }else{var tick=false;window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){tick=false;onScroll();});}},{passive:true});}
   onScroll();
   if(reduce||!('IntersectionObserver' in window))return;
   var groups=['#work .card','.cs-row','.cs-gal','.cs-hero','.cs-next','.pj','.fq','#experience .row','.svc-list','.mq','#kind .kw','.ft-top > *','#services [data-picture-slot]','header'];
@@ -68,3 +73,9 @@ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeT
 (function(){if(!('IntersectionObserver' in window))return;var vs=document.querySelectorAll('video.pv');if(!vs.length)return;
 var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}else v.pause();});},{rootMargin:'200px 0px'});
 vs.forEach(function(v){io.observe(v)});})();
+
+/* decorative looping animations pause while off screen */
+(function(){if(!('IntersectionObserver' in window))return;
+var els=document.querySelectorAll('header,footer,.about-stage');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('anim-off',!e.isIntersecting)})});
+els.forEach(function(el){io.observe(el)});})();
