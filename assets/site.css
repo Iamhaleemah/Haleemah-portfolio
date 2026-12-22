@@ -198,3 +198,6 @@ html[data-theme=dark] .fq-a{background:#2A1219;border-color:#5C2A38;color:#FFFFF
 .fl-strip{scroll-snap-type:none}
 #cursor{display:none!important}
 }
+.fl-strip.wide figure{flex-basis:clamp(270px,62vw,540px)}
+.fl-strip.wide a{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--tile)}
+.fl-strip.wide img{border:0;border-radius:0;aspect-ratio:16/10;object-fit:cover;object-position:top}
