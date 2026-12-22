@@ -208,3 +208,10 @@ html[data-theme=dark] .fl-grid figure.scr-lt img{filter:none}
 html[data-theme=dark] .fl-grid.wide figure.scr-lt a{box-shadow:none}
 /* dark screens on the dark theme: thin grey stroke that follows the rounded corners */
 html[data-theme=dark] .fl-grid figure.scr-dk img{filter:drop-shadow(1px 0 0 #2E2E33) drop-shadow(-1px 0 0 #2E2E33) drop-shadow(0 1px 0 #2E2E33) drop-shadow(0 -1px 0 #2E2E33)}
+/* header: Haleemah wordmark + theme toggle (moved out of the dock) */
+.hd-wm{font-family:"Alex Brush",cursive;font-size:36px;font-weight:400;line-height:1;letter-spacing:0;color:var(--ink);padding-top:4px}
+.hd-tg{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.hd-tg:hover{background:#390C0C;border-color:#390C0C;color:#FFFFFF}
+html[data-theme=dark] .hd-tg:hover{background:#F0A6BD;border-color:#F0A6BD;color:#060606}
+.hd-tg svg{width:18px;height:18px}
+@media (max-width:640px){.hd-wm{font-size:32px}}
