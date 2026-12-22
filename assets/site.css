@@ -128,7 +128,7 @@ html[data-theme=dark] .fq-a{background:#2A1219;border-color:#5C2A38;color:#FFFFF
 .ft-quote{margin:0;max-width:560px;font-size:clamp(26px,3vw,40px);line-height:1.15}
 .wm-box{height:clamp(170px,30vw,460px)!important}
 .ft-lilies{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.ft-lilies{opacity:.6}.ft-lilies svg{position:absolute;transform:rotate(var(--r));filter:saturate(.8);animation:ftsway 9s ease-in-out infinite}
+.ft-lilies{opacity:.6}.ft-lilies svg{position:absolute;transform:rotate(var(--r));animation:ftsway 9s ease-in-out infinite}
 .ft-lilies svg:nth-child(2n){animation-delay:-3s}.ft-lilies svg:nth-child(3n){animation-delay:-6s}
 @keyframes ftsway{50%{transform:rotate(calc(var(--r) + 8deg)) translateY(-6px)}}
 @media (max-width:700px){.ft-lilies svg{scale:.6}}
@@ -183,8 +183,11 @@ html[data-theme=dark] .fq-a{background:#2A1219;border-color:#5C2A38;color:#FFFFF
 .fl-c{margin-left:auto;font-size:13px;color:var(--ink3);white-space:nowrap}
 .fl-d{margin:12px 0 0;max-width:640px;font-size:17px;line-height:1.55;color:var(--ink2)}
 .fl-steps{margin-top:18px}.fl-steps li{font-size:15px}
-.fl-strip{display:flex;gap:14px;margin:26px calc(-1*clamp(20px,6vw,40px)) 0;padding:0 clamp(20px,6vw,40px) 12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 clamp(20px,6vw,40px);overscroll-behavior-x:contain;scrollbar-width:thin}
+.fl-strip{display:flex;gap:14px;margin:26px calc(-1*clamp(20px,6vw,40px)) 0;padding:0 clamp(20px,6vw,40px) 12px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scroll-padding:0 clamp(20px,6vw,40px);overscroll-behavior-x:contain;scrollbar-width:thin}
 .fl-strip:focus-visible{outline:2px solid #D0577F;outline-offset:2px}
 .fl-strip figure{flex:0 0 clamp(150px,20vw,196px);margin:0;scroll-snap-align:start}
 .fl-strip img{display:block;width:100%;height:auto;border-radius:22px;border:1px solid var(--line);background:var(--tile)}
 .fl-strip figcaption{margin-top:8px;font-size:12px;color:var(--ink2)}
+
+.fl-strip figure{contain:layout paint}
+.fl{content-visibility:auto;contain-intrinsic-size:auto 900px}

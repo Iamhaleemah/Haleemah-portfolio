@@ -40,13 +40,18 @@ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeT
 (function(){
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var sp=document.getElementById('sp'),wm=document.querySelector('.wm-box'),foot=document.querySelector('footer');
+  /* geometry is measured once (and on resize), never inside the scroll handler, to avoid layout thrash */
+  var vh=0,max=0,fTop=0,fH=0,lastP=-1,lastWy='';
+  function measure(){vh=window.innerHeight;max=document.documentElement.scrollHeight-vh;if(foot){var r=foot.getBoundingClientRect();fTop=r.top+window.scrollY;fH=r.height;}}
   function onScroll(){
-    var y=window.scrollY,max=document.documentElement.scrollHeight-window.innerHeight;
-    if(sp)sp.style.transform='scaleX('+(max>0?Math.min(1,y/max):0)+')';
-    if(wm&&foot&&!reduce){var r=foot.getBoundingClientRect(),p=Math.max(0,Math.min(1,(window.innerHeight-r.top)/(r.height+window.innerHeight*.3)));wm.style.setProperty('--wy',((1-p)*90).toFixed(1)+'px');}
+    var y=window.scrollY,p=max>0?Math.min(1,y/max):0;
+    if(sp&&p!==lastP){sp.style.transform='scaleX('+p.toFixed(4)+')';lastP=p;}
+    if(wm&&foot&&!reduce&&y+vh>fTop){var q=Math.max(0,Math.min(1,(y+vh-fTop)/(fH+vh*.3))),wy=((1-q)*90).toFixed(1)+'px';if(wy!==lastWy){wm.style.setProperty('--wy',wy);lastWy=wy;}}
   }
+  measure();window.addEventListener('resize',function(){measure();onScroll();});window.addEventListener('load',measure);
+  if('ResizeObserver' in window)new ResizeObserver(function(){measure();}).observe(document.body);
   if(!reduce&&window.Lenis){
-    var lenis=new Lenis({lerp:.09,smoothWheel:true,anchors:true});
+    var lenis=new Lenis({lerp:.1,smoothWheel:true,anchors:true});
     lenis.on('scroll',onScroll);
     (function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(performance.now());
   }else window.addEventListener('scroll',onScroll,{passive:true});
@@ -58,3 +63,8 @@ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeT
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('sr-in');io.unobserve(e.target);}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
   els.forEach(function(el){io.observe(el)});
 })();
+
+/* pause project videos while they are off screen, so scrolling has less work to do */
+(function(){if(!('IntersectionObserver' in window))return;var vs=document.querySelectorAll('video.pv');if(!vs.length)return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}else v.pause();});},{rootMargin:'200px 0px'});
+vs.forEach(function(v){io.observe(v)});})();
