@@ -232,3 +232,7 @@ html[data-theme=dark] .hd-tg:hover{background:#F0A6BD;border-color:#F0A6BD;color
 .mp-n{display:block;margin-top:14px;font-weight:500}
 .mp-d{display:block;margin-top:6px;font-size:14px;color:var(--ink2)}
 @media (max-width:640px){.mp-grid{grid-template-columns:minmax(0,1fr)}}
+/* project filter chips stay on one line on phones */
+.chips .chip{flex:0 0 auto;white-space:nowrap}
+@media (max-width:480px){.chips{gap:6px!important}.chips .chip{padding:0 11px;font-size:13px;gap:4px;min-height:38px}}
+@media (max-width:350px){.chips .chip{padding:0 8px;font-size:12px}}
