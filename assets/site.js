@@ -31,8 +31,8 @@
 })();
 (function(){
   var chips=document.querySelectorAll('[data-filter]'),cards=document.querySelectorAll('.pj');if(!chips.length)return;
-  chips.forEach(function(c){c.addEventListener('click',function(){var f=c.dataset.filter;
-    chips.forEach(function(x){x.setAttribute('aria-pressed',x===c)});
+  chips.forEach(function(c){c.addEventListener('click',function(){var f=c.getAttribute('aria-pressed')==='true'?'all':c.dataset.filter;
+    chips.forEach(function(x){x.setAttribute('aria-pressed',x===c&&f!=='all')});
     cards.forEach(function(k){var show=f==='all'||k.dataset.type===f;k.hidden=!show;if(show){k.style.animation='none';k.offsetHeight;k.style.animation='';}});});});
 })();
 (function(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video.pv').forEach(function(v){v.removeAttribute('autoplay');v.pause()});})();
