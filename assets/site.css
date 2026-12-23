@@ -215,3 +215,7 @@ html[data-theme=dark] .fl-grid figure.scr-dk img{filter:drop-shadow(1px 0 0 #2E2
 html[data-theme=dark] .hd-tg:hover{background:#F0A6BD;border-color:#F0A6BD;color:#060606}
 .hd-tg svg{width:18px;height:18px}
 @media (max-width:640px){.hd-wm{font-size:24px}}
+/* profile picture: plain round photo, no effects */
+.cam.pfp{border-radius:50%;box-shadow:none;background:var(--tile)}
+.cam.pfp img{object-fit:cover}
+.cam.pfp:hover img{transform:none}
