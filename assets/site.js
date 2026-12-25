@@ -23,8 +23,13 @@
   // services
   var svc=document.querySelectorAll('[data-svc]'),txt=document.querySelector('[data-svc-text]');
   var scs=document.querySelectorAll('.wid .sc');function pick(b){svc.forEach(function(x){x.setAttribute('aria-selected',x===b)});if(txt)txt.textContent=b.dataset.text;scs.forEach(function(c){c.classList.toggle('on',c.dataset.sc===b.dataset.svc)});}
-  svc.forEach(function(b){b.addEventListener('click',function(){pick(b)});b.addEventListener('mouseenter',function(){pick(b)});});
-  if(svc.length)pick(svc[0]);
+  var cur=0,tm=null,vis=true,box=document.querySelector('.wid');
+  function go(i){cur=(i+svc.length)%svc.length;pick(svc[cur]);}
+  function loop(){clearTimeout(tm);if(!vis)return;tm=setTimeout(function(){go(cur+1);loop();},7000);}
+  svc.forEach(function(b,i){b.addEventListener('click',function(){go(i);loop();});});
+  if(svc.length){go(0);
+    if(box&&'IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){var was=vis;vis=e.isIntersecting;if(vis&&!was)loop();if(!vis)clearTimeout(tm);});}).observe(box);}
+    loop();}
   // kind-word hearts (copies stay in sync)
   document.querySelectorAll('[data-like]').forEach(function(b){b.addEventListener('click',function(){var j=b.dataset.like,on=b.dataset.on!=='true';
     document.querySelectorAll('[data-like="'+j+'"]').forEach(function(x){x.dataset.on=on;x.setAttribute('aria-pressed',on);x.setAttribute('aria-label',on?'Unlike this kind word':'Like this kind word');var p=x.querySelector('path');if(p)p.setAttribute('fill',on?'#D0577F':'none');});});});
