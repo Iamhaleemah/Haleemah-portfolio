@@ -22,7 +22,7 @@
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.1});rv.forEach(function(el){io.observe(el)});}else rv.forEach(function(el){el.classList.add('in')});
   // services
   var svc=document.querySelectorAll('[data-svc]'),txt=document.querySelector('[data-svc-text]');
-  function pick(b){svc.forEach(function(x){x.setAttribute('aria-selected',x===b)});if(txt)txt.textContent=b.dataset.text;}
+  var scs=document.querySelectorAll('.wid .sc');function pick(b){svc.forEach(function(x){x.setAttribute('aria-selected',x===b)});if(txt)txt.textContent=b.dataset.text;scs.forEach(function(c){c.classList.toggle('on',c.dataset.sc===b.dataset.svc)});}
   svc.forEach(function(b){b.addEventListener('click',function(){pick(b)});b.addEventListener('mouseenter',function(){pick(b)});});
   if(svc.length)pick(svc[0]);
   // kind-word hearts (copies stay in sync)
@@ -81,3 +81,4 @@ vs.forEach(function(v){io.observe(v)});})();
 var els=document.querySelectorAll('header,footer,.about-stage');
 var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('anim-off',!e.isIntersecting)})});
 els.forEach(function(el){io.observe(el)});})();
+(function(){var w=document.querySelector('.wid');if(!w||!('IntersectionObserver' in window))return;new IntersectionObserver(function(es){es.forEach(function(e){w.classList.toggle('anim-off',!e.isIntersecting)})}).observe(w);})();
