@@ -242,7 +242,7 @@ html[data-theme=dark] .wid{--sf:#121212}
 .wid i,.wid b,.wid em{font-style:normal}.wid *{box-sizing:border-box}
 .wid .sc{position:absolute;inset:0;opacity:0;transition:opacity .5s ease;pointer-events:none;overflow:hidden}
 .wid .sc.on{opacity:1}
-.wid .sc:not(.on) *,.wid.anim-off *{animation:none!important}
+.wid .sc:not(.on) *,.wid .sc:not(.on) *::before,.wid .sc:not(.on) *::after,.wid.anim-off *,.wid.anim-off *::before,.wid.anim-off *::after{animation:none!important}
 .wid .ph{position:absolute;display:block;border-radius:4.4cqw;filter:drop-shadow(0 2.2cqw 3.4cqw rgba(30,10,20,.22))}
 .sc-m{background:radial-gradient(120% 90% at 50% 100%,#F9C9D8 0%,#FDEEF3 55%,#FFF7FA 100%)}
 .sc-w{background:linear-gradient(160deg,#E9E6FB 0%,#F4F2FD 60%,#FBFAFF 100%)}
@@ -379,3 +379,11 @@ html[data-theme=dark] .a-score circle{stroke:rgba(255,255,255,.1)}
 .v-cur{left:60cqw;top:60cqw;animation:v-c 7s cubic-bezier(.5,0,.3,1) infinite}
 @keyframes v-c{0%,15%{transform:none}35%,45%{transform:translate(10cqw,-30cqw)}48%{transform:translate(10cqw,-30cqw) scale(.85)}52%,65%{transform:translate(10cqw,-30cqw)}85%,100%{transform:translate(27cqw,-12cqw)}}
 @media (prefers-reduced-motion: reduce){.wid *{animation:none!important}.wid .r-cols .st,.wid .a-iss span,.wid .v-i,.wid .v-pal i,.wid .t2{opacity:1}.r-cap span{width:100%}.v-pen path{stroke-dashoffset:0}.sc-m .p1{transform:translate(-25cqw,6cqw) rotate(-9deg) scale(.86)}.sc-m .p3{transform:translate(25cqw,6cqw) rotate(9deg) scale(.86)}}
+.sc-a .a-lens{position:absolute;left:0;top:0;width:16cqw;height:16cqw;border-radius:50%;border:.9cqw solid var(--ink);background:url(projects/ridenow/choose-a-ride.webp) no-repeat;background-size:58cqw auto;box-shadow:0 1.4cqw 3cqw rgba(0,0,0,.25),inset 0 0 0 .4cqw rgba(255,255,255,.6);z-index:2;animation:a-l2 7s cubic-bezier(.6,0,.3,1) infinite}
+.sc-a .a-lens:after{content:"";position:absolute;right:-4.2cqw;bottom:-4.2cqw;width:6cqw;height:1.6cqw;border-radius:1cqw;background:var(--ink);transform:rotate(45deg)}
+.sc-a .a-pin{z-index:3}
+@keyframes a-l2{0%,8%{transform:translate(6.5cqw,17cqw);background-position:-21cqw -42cqw}
+ 26%,36%{transform:translate(7.95cqw,1cqw);background-position:-23.9cqw -10cqw}
+ 40%,45%{transform:translate(16.65cqw,30cqw);background-position:-41.3cqw -68cqw}
+ 49%,60%{transform:translate(6.5cqw,50.5cqw);background-position:-21cqw -109cqw}
+ 80%,100%{transform:translate(6.5cqw,17cqw);background-position:-21cqw -42cqw}}
