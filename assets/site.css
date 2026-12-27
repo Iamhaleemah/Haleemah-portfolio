@@ -407,3 +407,10 @@ html[data-theme=dark] .fl-grid.one figure.scr-lt a{box-shadow:none}
 @media (max-width:700px){.fl-grid.wide.w3{grid-template-columns:minmax(0,1fr)}}
 html[data-theme=dark] .fl-grid.wide figure.scr-dk a{box-shadow:0 0 0 1px #2E2E33}
 .cs-row p+.cs-list{margin-top:14px}
+
+.cs-ppl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cs-ppl div{padding:20px;border-radius:14px;background:var(--tile);border:1px solid var(--line)}
+.cs-ppl strong{display:block;font-size:20px;font-weight:500;letter-spacing:-.02em}
+.cs-ppl span{display:block;margin-top:4px;font-size:13px;color:var(--ink2)}
+.cs-ppl q{display:block;margin-top:14px;font-size:15px;line-height:1.5;color:var(--ink)}
+@media (max-width:640px){.cs-ppl{grid-template-columns:minmax(0,1fr)}}
