@@ -395,3 +395,7 @@ html[data-theme=dark] .a-score circle{stroke:rgba(255,255,255,.1)}
 .fl-grid.pages figure.scr-lt a{box-shadow:0 10px 28px rgba(20,20,30,.09),0 2px 6px rgba(20,20,30,.05)}
 html[data-theme=dark] .fl-grid.pages figure.scr-lt a{box-shadow:none}
 @media (max-width:700px){.fl-grid.pages{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}}
+.fl-grid.wide.w3{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 14px}
+.fl-grid.wide figure.scr-dk a{background:#111}
+@media (max-width:700px){.fl-grid.wide.w3{grid-template-columns:minmax(0,1fr)}}
+html[data-theme=dark] .fl-grid.wide figure.scr-dk a{box-shadow:0 0 0 1px #2E2E33}
