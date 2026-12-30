@@ -414,19 +414,40 @@ html[data-theme=dark] .fl-grid.wide figure.scr-dk a{box-shadow:0 0 0 1px #2E2E33
 .cs-ppl span{display:block;margin-top:4px;font-size:13px;color:var(--ink2)}
 .cs-ppl q{display:block;margin-top:14px;font-size:15px;line-height:1.5;color:var(--ink)}
 @media (max-width:640px){.cs-ppl{grid-template-columns:minmax(0,1fr)}}
-/* loader: tiny design pictogram (ref teki.gg), once per session */
+/* loader: candy window "haleemah.exe" (her pick, option A), once per session */
 #ld{display:none}
-html.ld #ld,#ld.out{display:flex}
-#ld{position:fixed;inset:0;z-index:2147483000;align-items:center;justify-content:center;background:#FFFFFF;color:#BDBDC2;transition:opacity .5s ease}
-html[data-theme=dark] #ld{background:#060606;color:#4A4A50}
-#ld.out{opacity:0;pointer-events:none}
-.ld-ic{width:58px;height:58px;overflow:visible}
-.ld-sel{transform-box:view-box;transform-origin:9px 11px;animation:ld-sel 1.7s cubic-bezier(.65,0,.35,1) infinite}
-.ld-cur{transform-box:view-box;animation:ld-cur 1.7s cubic-bezier(.65,0,.35,1) infinite}
-.ld-dot{transform-box:view-box;transform-origin:22px 21px;animation:ld-dot 1.7s ease infinite}
-@keyframes ld-sel{0%{transform:scale(0);fill-opacity:0;opacity:1}45%{transform:scale(1);fill-opacity:0}65%{fill-opacity:.35}85%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:0;fill-opacity:.35}}
-@keyframes ld-cur{0%{transform:translate(0,0);opacity:1}45%,85%{transform:translate(26px,20px);opacity:1}100%{transform:translate(26px,20px);opacity:0}}
-@keyframes ld-dot{0%,50%{transform:scale(0)}62%{transform:scale(1.25)}70%,85%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:0}}
+html.ld #ld,#ld.out{display:block}
+#ld{position:fixed;inset:0;z-index:2147483000;overflow:hidden;background:#FFFFFF;background-image:radial-gradient(#E6E6EA 1px,transparent 1.4px);background-size:24px 24px}
+html[data-theme=dark] #ld{background-color:#060606;background-image:radial-gradient(#26262B 1px,transparent 1.4px)}
+#ld.out{animation:ldA-out .5s ease forwards}
+.ldA-win{--w:min(560px,88vw);position:absolute;left:50%;top:50%;width:var(--w);font-size:calc(var(--w) / 46);translate:-50% -50%;border-radius:2.6em;padding:.9em;background:linear-gradient(135deg,#FFC4DA,#F07BA8 55%,#C2306A);border:.22em solid #9C2A4E;box-shadow:0 2.4em 5em rgba(194,48,106,.25),inset 0 .3em 0 rgba(255,255,255,.6);scale:0;opacity:0}
+.ldA-win::before{content:"";position:absolute;left:3%;top:2.2%;width:30%;height:.5em;border-radius:9px;background:#FFFFFF;opacity:.85}
+.ldA-bar{display:flex;align-items:center;gap:.7em;padding:.6em .8em 1em}
+.ldA-bar i{width:1.2em;height:1.2em;border-radius:50%;background:#FFFFFF;opacity:.95}
+.ldA-bar b{margin:0 auto;padding-right:3.8em;font:600 1.4em Geist,system-ui,sans-serif;color:#FFFFFF;letter-spacing:.02em;text-shadow:0 .07em 0 rgba(156,42,78,.5)}
+.ldA-scr{position:relative;border-radius:1.6em;background:linear-gradient(#BFE6FF,#E9C8FF);border:.15em solid #9C2A4E;padding:3em 3em 2.6em;text-align:center;overflow:hidden}
+.ldA-scr::after{content:"";position:absolute;left:4%;top:6%;width:22%;height:22%;border-left:.35em solid #FFFFFF;border-top:.35em solid #FFFFFF;border-radius:1.4em 0 0 0;opacity:.8}
+.ldA-name{display:inline-block;font-family:"Alex Brush",cursive;font-size:8.5em;line-height:1.15;color:#3A1430;padding:0 .2em;clip-path:inset(0 100% 0 0);rotate:-3deg}
+.ldA-hi{position:absolute;right:8%;top:14%;font-family:Pacifico,cursive;font-size:1.8em;line-height:1.2;color:#FFFFFF;background:#D0577F;border:.14em solid #FFFFFF;border-radius:99px;padding:.15em .7em .35em;scale:0;rotate:12deg}
+.ldA-trk{margin:1.6em auto 0;width:78%;height:2.6em;border-radius:99px;background:#FFFFFF;border:.18em solid #9C2A4E;padding:.35em;display:flex;gap:.35em}
+.ldA-trk i{flex:1;border-radius:99px;background:linear-gradient(#FFC4DA,#F07BA8 60%,#C2306A);opacity:0;scale:.4;box-shadow:inset 0 .25em 0 rgba(255,255,255,.7)}
+.ldA-txt{margin-top:1em;font:500 1.3em Geist,system-ui,sans-serif;color:#5B3C66;font-variant-numeric:tabular-nums}
+.ldA-sp{position:absolute;width:min(40px,6vw);scale:0}
+.ldA-sp svg{display:block;width:100%}
+#ld.go .ldA-win{animation:ldA-pop .7s cubic-bezier(.34,1.56,.64,1) .1s forwards}
+#ld.go .ldA-name{animation:ldA-write 1.2s cubic-bezier(.65,0,.35,1) .6s forwards}
+#ld.go .ldA-hi{animation:ldA-hi .5s cubic-bezier(.34,1.56,.64,1) 1.7s forwards}
+#ld.go .ldA-trk i{animation:ldA-seg .25s cubic-bezier(.34,1.56,.64,1) forwards;animation-delay:calc(.8s + var(--i) * .17s)}
+#ld.go .ldA-sp{animation:ldA-tw 1.2s ease-in-out infinite;animation-delay:calc(.7s + var(--i) * .3s)}
+#ld.out .ldA-win{scale:1;opacity:1;animation:ldA-zoom .8s cubic-bezier(.7,0,.3,1) forwards}
+#ld.out .ldA-name{clip-path:inset(0 0 0 0)}#ld.out .ldA-hi{scale:1}#ld.out .ldA-trk i{opacity:1;scale:1}
+@keyframes ldA-pop{to{scale:1;opacity:1}}
+@keyframes ldA-zoom{to{scale:4.5;opacity:0}}
+@keyframes ldA-write{to{clip-path:inset(0 0 0 0)}}
+@keyframes ldA-hi{to{scale:1}}
+@keyframes ldA-seg{to{opacity:1;scale:1}}
+@keyframes ldA-tw{0%,100%{scale:0;rotate:0deg}50%{scale:1;rotate:90deg}}
+@keyframes ldA-out{60%{opacity:1}to{opacity:0;visibility:hidden}}
 html.ld body{overflow:hidden}
 html.ld .site .up{animation-play-state:paused}
 /* hero line 2: keywords light up with icons */

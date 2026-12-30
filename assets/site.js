@@ -1,9 +1,12 @@
 (function(){var h=document.documentElement,l=document.getElementById('ld');window.__ldok=1;if(!l)return;if(!h.classList.contains('ld')){l.remove();return}
 try{sessionStorage.setItem('ld','1')}catch(e){}
-var t0=performance.now(),done=false,loaded=document.readyState==='complete';
-function out(){if(done)return;done=true;l.classList.add('out');h.classList.remove('ld');setTimeout(function(){l.remove()},600)}
-function check(){if(loaded&&performance.now()-t0>=1650)out();else if(!done)setTimeout(check,100)}
-addEventListener('load',function(){loaded=true});check();setTimeout(out,4500);
+var pc=l.querySelector('.ldA-pc'),t0=0,done=false;
+function out(){if(done)return;done=true;l.classList.add('out');h.classList.remove('ld');setTimeout(function(){l.remove()},900)}
+function tick(t){var p=Math.min(1,Math.max(0,(t-t0-800)/2050));pc.textContent=Math.round(p*100);if(p<1&&!done)requestAnimationFrame(tick)}
+function start(){if(t0)return;t0=performance.now();l.classList.add('go');requestAnimationFrame(tick);setTimeout(out,3200)}
+var f=(document.fonts&&document.fonts.load)?document.fonts.load('1em "Alex Brush"'):Promise.resolve();
+Promise.race([f,new Promise(function(r){setTimeout(r,1200)})]).then(start,start);
+setTimeout(out,6500);
 })();
 (function(){
   var root=document.getElementById('root'), html=document.documentElement;
