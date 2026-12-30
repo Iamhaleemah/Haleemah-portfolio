@@ -429,29 +429,10 @@ html[data-theme=dark] #ld{background:#060606;color:#4A4A50}
 @keyframes ld-dot{0%,50%{transform:scale(0)}62%{transform:scale(1.25)}70%,85%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:0}}
 html.ld body{overflow:hidden}
 html.ld .site .up{animation-play-state:paused}
-/* hero signpost (ref teki.gg, tweaked) */
-.sgn-w{flex:0 0 420px;max-width:100%;align-self:center}
-.sgn{position:relative;width:100%;aspect-ratio:420/600;container-type:inline-size;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.sgn::before{content:"";position:absolute;inset:0;border-radius:28px;background-image:radial-gradient(var(--ink3) 1px,transparent 1.4px);background-size:20px 20px;opacity:.28;-webkit-mask:radial-gradient(closest-side,#000 55%,transparent);mask:radial-gradient(closest-side,#000 55%,transparent)}
-.sg-pole{position:absolute;left:47.5%;width:5%;top:22%;bottom:0;border-radius:99px 99px 0 0;background:linear-gradient(90deg,#D9D9DE,#F4F4F6 45%,#C9C9CF);box-shadow:0 0 0 1.2cqw #FFFFFF;-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent)}
-html[data-theme=dark] .sg-pole{background:linear-gradient(90deg,#3A3A40,#5A5A62 45%,#2C2C31);box-shadow:none}
-.sg{position:absolute;display:block;transform-origin:var(--o,50% 50%);cursor:grab;touch-action:none;text-decoration:none;-webkit-tap-highlight-color:transparent;opacity:0;translate:0 -24px;transition:opacity .5s,translate .9s cubic-bezier(.34,1.56,.64,1);filter:drop-shadow(0 8px 12px rgba(20,20,30,.14))}
-.sgn.in .sg{opacity:1;translate:0 0}
-.sgn.in .sg:nth-child(3){transition-delay:.08s}.sgn.in .sg:nth-child(4){transition-delay:.16s}.sgn.in .sg:nth-child(5){transition-delay:.24s}.sgn.in .sg:nth-child(6){transition-delay:.32s}.sgn.in .sg:nth-child(7){transition-delay:.4s}
-.sg.drag{cursor:grabbing;filter:drop-shadow(0 16px 20px rgba(20,20,30,.2))}
-.sg svg{display:block;width:100%;height:auto;overflow:visible}
-.sg:focus-visible{outline:2px solid #D0577F;outline-offset:4px;border-radius:12px}
-.sg-face{display:block;aspect-ratio:1;border-radius:50%;overflow:hidden;border:2.2cqw solid #FFFFFF;box-shadow:0 0 0 1cqw #D0577F;background:#EEE}
-.sg-face img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.sg-tag{position:absolute;right:-12%;top:6%;rotate:14deg;padding:.6cqw 2.4cqw .9cqw;border-radius:99px;background:#7B61FF;color:#FFFFFF;font:600 3.6cqw/1.3 Geist,system-ui,sans-serif;text-decoration:none;border:1cqw solid #FFFFFF;white-space:nowrap}
-.sgn-tip{margin:6px 0 0;text-align:center;font-size:12px;color:var(--ink3)}
-@media (hover:none){.sgn-tip::after{content:" or tap one"}}
-@media (max-width:1000px){.sgn-w{flex:1 1 100%;display:flex;flex-direction:column;align-items:center}.sgn{max-width:380px}}
-@media (max-width:640px){.sgn{max-width:330px}}
 /* hero line 2: keywords light up with icons */
 .hk{font-weight:inherit;color:var(--ink3);transition:color .5s}
 .hk i{display:inline-block;width:0;height:.72em;margin-right:0;vertical-align:-.04em;overflow:hidden;opacity:0;transition:width .5s cubic-bezier(.34,1.56,.64,1),margin .5s,opacity .3s}
 .hk i svg{display:block;height:100%;width:auto}
 .hk.on{color:var(--ink)}
 .hk.on i{width:.62em;margin-right:.14em;opacity:1}
-@media (prefers-reduced-motion:reduce){.sg,.hk,.hk i{transition:none}}
+@media (prefers-reduced-motion:reduce){.hk,.hk i{transition:none}}
