@@ -1,3 +1,13 @@
+(function(){var h=document.documentElement,l=document.getElementById('ld');if(!l)return;if(!h.classList.contains('ld')){l.remove();return}
+try{sessionStorage.setItem('ld','1')}catch(e){}
+var n=l.querySelector('.ld-n'),t0,D=1500,done=false;
+function start(){if(t0)return;l.classList.add('go');t0=performance.now();requestAnimationFrame(tick)}
+function tick(t){var p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);n.textContent=Math.round(e*100);l.style.setProperty('--p',e);if(p<1)requestAnimationFrame(tick);else setTimeout(out,300)}
+function out(){if(done)return;done=true;l.classList.add('out');h.classList.remove('ld');setTimeout(function(){l.remove()},1000)}
+var f=(document.fonts&&document.fonts.load)?document.fonts.load('1em "Alex Brush"'):Promise.resolve();
+Promise.race([f,new Promise(function(r){setTimeout(r,1500)})]).then(start,start);
+setTimeout(out,5500);
+})();
 (function(){
   var root=document.getElementById('root'), html=document.documentElement;
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
