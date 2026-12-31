@@ -747,3 +747,19 @@ footer.fdx-foot>.fdx.fdx-short{padding-bottom:110px!important}
 .fdx-cp .i-tk{opacity:0;transform:scale(.6)}
 .fdx-cp.ok .i-cp{opacity:0;transform:scale(.6)}.fdx-cp.ok .i-tk{opacity:1;transform:none}
 @media (max-width:374px){.fdx-cp{width:42px;height:42px!important}}
+/* Kind words grid (her ask: no carousel) */
+.kwg-wrap{max-width:1160px;margin:0 auto}
+.kwg{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:980px;margin-top:36px}
+.kwg-c{margin:0;display:flex;flex-direction:column;gap:22px;padding:28px;border-radius:24px;background:#F6F4F2;min-height:240px;box-sizing:border-box}
+.kwg-c:nth-child(even){transform:translateY(40px)}
+html[data-theme=dark] .kwg-c{background:#121212}
+.kwg-q{color:#D0577F}
+.kwg-c blockquote{margin:0;font-size:19px;font-weight:500;line-height:1.4;letter-spacing:-.02em;color:inherit}
+.kwg-c figcaption{display:flex;align-items:center;gap:12px;margin-top:auto}
+.kwg-ph{flex:none;width:42px;height:42px;border-radius:50%;background:#E8E5E2;display:grid;place-items:center;font-size:10px;color:#77706f}
+html[data-theme=dark] .kwg-ph{background:#222}
+.kwg-who{flex:1;min-width:0;font-size:14px;line-height:1.35}.kwg-who strong{display:block;font-weight:600}.kwg-who span{color:#77706f}
+.kwg-c .kw-heart{background:transparent!important}
+.kwg + *{margin-top:0}
+@media (max-width:760px){.kwg{grid-template-columns:1fr;gap:14px;margin-top:28px}.kwg-c:nth-child(even){transform:none}.kwg-c{min-height:0;padding:22px}.kwg-c blockquote{font-size:17px}}
+@media (min-width:761px){#kind{padding-bottom:160px!important}}
