@@ -763,3 +763,25 @@ html[data-theme=dark] .kwg-ph{background:#222}
 .kwg + *{margin-top:0}
 @media (max-width:760px){.kwg{grid-template-columns:1fr;gap:14px;margin-top:28px}.kwg-c:nth-child(even){transform:none}.kwg-c{min-height:0;padding:22px}.kwg-c blockquote{font-size:17px}}
 @media (min-width:761px){#kind{padding-bottom:160px!important}}
+/* Kind words: stacked deck (her ask) */
+.kwd{max-width:640px;margin-top:40px}
+.kwd-stack{position:relative;height:var(--kh,260px);margin-bottom:46px}
+.kwd .kwg-c{position:absolute;inset:0 0 auto 0;height:var(--kh,260px);transform:none;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .6s,filter .6s;will-change:transform;box-shadow:0 1px 2px rgba(0,0,0,.04),0 14px 30px -18px rgba(0,0,0,.18)}
+.kwd .kwg-c:nth-child(even){transform:none}
+.kwd .kwg-c[data-p="0"]{z-index:4;transform:none}
+.kwd .kwg-c[data-p="1"]{z-index:3;transform:translateY(16px) scale(.955);filter:brightness(.97)}
+.kwd .kwg-c[data-p="2"]{z-index:2;transform:translateY(30px) scale(.91);filter:brightness(.94)}
+.kwd .kwg-c[data-p="3"]{z-index:1;transform:translateY(42px) scale(.865);filter:brightness(.91);opacity:.9}
+html[data-theme=dark] .kwd .kwg-c[data-p="1"]{filter:brightness(1.25)}html[data-theme=dark] .kwd .kwg-c[data-p="2"]{filter:brightness(1.45)}html[data-theme=dark] .kwd .kwg-c[data-p="3"]{filter:brightness(1.6)}
+.kwd .kwg-c[data-p="1"] *,.kwd .kwg-c[data-p="2"] *,.kwd .kwg-c[data-p="3"] *{visibility:hidden}
+.kwd .kwg-c.out{z-index:5!important;transform:translateX(-115%) rotate(-7deg)!important;opacity:0!important}
+.kwd-dots{display:flex;gap:8px;align-items:center}
+.kwd-dot{border:0;padding:10px 0;background:none;cursor:pointer;display:block}
+.kwd-dot i{display:block;width:8px;height:8px;border-radius:8px;background:#DAD6D3;position:relative;overflow:hidden;transition:width .35s}
+html[data-theme=dark] .kwd-dot i{background:#2a2a2a}
+.kwd-dot.on i{width:36px}
+.kwd-dot.on i:after{content:"";position:absolute;inset:0;width:0;background:#D0577F;border-radius:8px;animation:kwdfill var(--kd,5s) linear forwards}
+.kwd.paused .kwd-dot.on i:after{animation-play-state:paused}
+.kwd.still .kwd-dot.on i:after{animation:none;width:100%}
+@keyframes kwdfill{to{width:100%}}
+@media (max-width:760px){.kwd{margin-top:28px}.kwd-stack{margin-bottom:40px}}

@@ -125,3 +125,18 @@ function seekTo(x){if(!ctl||!st.d)return;var r=bar.getBoundingClientRect();ctl.s
 bar.addEventListener('click',function(e){seekTo(e.clientX)});bar.addEventListener('pointerdown',function(e){e.stopPropagation()});
 bar.addEventListener('keydown',function(e){if(!ctl)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();ctl.seek(Math.max(0,st.p/1000+(e.key==='ArrowRight'?5:-5)))}});
 c.querySelectorAll('button').forEach(function(b){b.addEventListener('pointerdown',function(e){e.stopPropagation()})});})();
+/* Kind words deck: front card shows, slides off, goes to the back; dots fill like a loader */
+(function(){var d=document.querySelector('.kwd');if(!d)return;var st=d.querySelector('.kwd-stack'),cs=[].slice.call(st.querySelectorAll('.kwg-c')),ds=[].slice.call(d.querySelectorAll('.kwd-dot')),n=cs.length,cur=0,T=5000,tm=null,left=T,t0=0,busy=false,red=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function fit(){var h=0;cs.forEach(function(c){c.style.height='auto';h=Math.max(h,c.offsetHeight)});cs.forEach(function(c){c.style.height=''});d.style.setProperty('--kh',h+'px')}
+function lay(){cs.forEach(function(c,i){var p=(i-cur+n)%n;c.dataset.p=p;c.setAttribute('aria-hidden',p?'true':'false')});ds.forEach(function(b,i){b.classList.toggle('on',i===cur);b.setAttribute('aria-current',i===cur?'true':'false')});var on=ds[cur]&&ds[cur].querySelector('i');if(on){on.style.animation='none';void on.offsetWidth;on.style.animation=''}}
+function go(to){if(busy||to===cur)return;busy=true;var f=cs[cur];f.classList.add('out');setTimeout(function(){cur=to;f.classList.remove('out');lay();busy=false;arm(T)},red?0:520)}
+function next(){go((cur+1)%n)}
+function arm(ms){clearTimeout(tm);if(red||d.classList.contains('paused')||!vis)return;left=ms;t0=Date.now();tm=setTimeout(next,ms)}
+function pause(){if(d.classList.contains('paused'))return;d.classList.add('paused');clearTimeout(tm);left=Math.max(300,left-(Date.now()-t0))}
+function resume(){if(!d.classList.contains('paused'))return;d.classList.remove('paused');arm(left)}
+if(red)d.classList.add('still');d.style.setProperty('--kd',T+'ms');
+var vis=false;if('IntersectionObserver' in window){new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis){lay();arm(T)}else clearTimeout(tm)}).observe(d)}else{vis=true}
+ds.forEach(function(b,i){b.addEventListener('click',function(){go(i)})});
+st.addEventListener('mouseenter',pause);st.addEventListener('mouseleave',resume);
+var sx=null;st.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;pause()},{passive:true});st.addEventListener('touchend',function(e){if(sx!==null){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(dx<0?(cur+1)%n:(cur-1+n)%n);}sx=null;setTimeout(resume,1200)},{passive:true});
+fit();lay();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);if(!('IntersectionObserver' in window))arm(T);})();
