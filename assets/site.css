@@ -722,3 +722,4 @@ footer.fdx-foot>.fdx{padding:36px 18px 118px!important;box-sizing:border-box}
 .fdx .dc-cv,.fdx .dc-x{width:190px;min-height:78px;display:flex;flex-direction:column;justify-content:center}
 @media (max-width:699px){.fdx .dc-pol{order:1}.fdx .dc-av{order:2}.fdx .dc-call{order:3}.fdx .dc-clk{order:4}.fdx .dc-cv{order:5}.fdx .dc-x{order:6}.fdx .dc-call,.fdx .dc-clk,.fdx .dc-cv,.fdx .dc-x{min-height:0}}
 @media (min-width:1181px){.fdx .dc-call,.fdx .dc-clk{width:200px!important;min-height:84px}.fdx .dc-cv,.fdx .dc-x{width:180px!important;min-height:72px}.dc-mu .mu-hd{position:absolute;top:10px;right:14px;margin:0}.dc-mu .mu-emb{margin-top:16px}}
+@media (max-width:1180px){.fdx .dc,.fdx-mail{transform:none!important;rotate:none!important}}
