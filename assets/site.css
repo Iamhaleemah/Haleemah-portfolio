@@ -785,3 +785,16 @@ html[data-theme=dark] .kwd-dot i{background:#2a2a2a}
 .kwd.still .kwd-dot.on i:after{animation:none;width:100%}
 @keyframes kwdfill{to{width:100%}}
 @media (max-width:760px){.kwd{margin-top:28px}.kwd-stack{margin-bottom:40px}}
+@media (min-width:900px){
+.kwd{max-width:none}
+.kwd .kwg-c{padding:clamp(40px,4vw,60px) clamp(44px,5vw,72px);border-radius:32px;gap:30px}
+.kwd .kwg-q{width:44px;height:34px}
+.kwd .kwg-c blockquote{font-size:clamp(26px,2.5vw,38px);line-height:1.25;letter-spacing:-.03em;max-width:24em}
+.kwd .kwg-ph{width:56px;height:56px;font-size:11px}
+.kwd .kwg-who{font-size:16px}
+.kwd-stack{margin-bottom:60px}
+.kwd .kwg-c[data-p="1"]{transform:translateY(20px) scale(.965)}
+.kwd .kwg-c[data-p="2"]{transform:translateY(38px) scale(.93)}
+.kwd .kwg-c[data-p="3"]{transform:translateY(54px) scale(.895)}
+.kwd-dot i{width:10px;height:10px}.kwd-dot.on i{width:48px}
+}
