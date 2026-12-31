@@ -578,8 +578,8 @@ html[data-theme=dark] .wid{--wl:#2A2A2A;--wl2:#1D1D1D}
 .ask-it.open .ask-x{transform:rotate(45deg);color:#D0577F}
 .ask-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1)}
 .ask-a>div{overflow:hidden}
-.ask-a p{margin:0;padding:0 0 28px 40px;max-width:640px;color:var(--ink2);font-size:17px;line-height:1.6}
+.ask-a p{margin:0;padding:0 48px 28px 0;max-width:640px;color:var(--ink2);font-size:17px;line-height:1.6}
 .ask-a a{color:var(--ink);text-underline-offset:3px}
 .ask-it.open .ask-a{grid-template-rows:1fr}
-@media(max-width:480px){.ask-q{gap:16px;padding:22px 0}.ask-a p{padding:0 0 22px 34px;font-size:15px}.ask-x{width:16px;height:16px}.ask-x:before,.ask-x:after{width:16px;top:7.25px}}
+@media(max-width:480px){.ask-q{gap:16px;padding:22px 0}.ask-a p{padding:0 36px 22px 0;font-size:15px}.ask-x{width:16px;height:16px}.ask-x:before,.ask-x:after{width:16px;top:7.25px}}
 
