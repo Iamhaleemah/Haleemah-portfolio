@@ -738,3 +738,7 @@ footer.fdx-foot>.fdx{padding:36px 18px 118px!important;box-sizing:border-box}
 html[data-theme=dark] .cal-ic{box-shadow:0 0 0 1px rgba(0,0,0,.08)}
 html[data-theme=dark] .fdx .cal-ic{box-shadow:0 0 0 1px rgba(255,255,255,.3)}
 @media (min-width:1181px){.fdx .dc-mu{width:300px!important;--x:27%!important;--y:3%!important}}
+/* short footer on Projects + case pages (her ask): headline + email only */
+.fdx-short .fdx-stage{min-height:0!important;display:block!important}
+.fdx-short .fdx-mid{position:relative!important;left:auto!important;top:auto!important;transform:none!important;width:auto!important;padding:clamp(56px,8vw,110px) 0 clamp(20px,3vw,40px)!important;margin:0 auto}
+footer.fdx-foot>.fdx.fdx-short{padding-bottom:110px!important}
