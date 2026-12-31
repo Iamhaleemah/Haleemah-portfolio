@@ -804,3 +804,14 @@ html[data-theme=dark] .kwd-dot i{background:#2a2a2a}
 #faq .ask-a p{max-width:760px;font-size:18px;line-height:1.6;padding:0 64px 32px 0}
 }
 .kwd .kwg-c{transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .45s,filter .5s}
+/* Work experience (her ask: rearranged) */
+.xpn{max-width:1160px;margin:0 auto}
+.xpn-list{margin-top:36px;border-top:1px solid var(--line)}
+.xpn-row{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;padding:26px 4px;border-bottom:1px solid var(--line)}
+.xpn-lg .xp-logo{width:52px!important;height:52px!important;border-radius:14px!important}
+.xpn-lg .xp-sig>span{font-size:13px!important}
+.xpn-co strong{display:block;font-size:clamp(20px,1.9vw,26px);font-weight:500;letter-spacing:-.02em;line-height:1.2}
+.xpn-co>span{display:block;margin-top:4px;color:var(--ink2);font-size:16px}
+.xpn-dt{color:var(--ink2);font-size:16px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:640px){.xpn-list{margin-top:26px}.xpn-row{grid-template-columns:auto 1fr;gap:6px 14px;padding:20px 2px}.xpn-lg{grid-row:span 2;align-self:start}.xpn-lg .xp-logo{width:44px!important;height:44px!important;border-radius:12px!important}.xpn-lg .xp-sig>span{font-size:11px!important}.xpn-co strong{font-size:18px}.xpn-co>span,.xpn-dt{font-size:14px}.xpn-dt{text-align:left;grid-column:2}}
+@media (max-width:640px){.xpn-row{display:grid!important;grid-template-columns:44px 1fr!important;grid-template-areas:"lg co" "lg dt";align-items:start!important}.xpn-lg{grid-area:lg}.xpn-co{grid-area:co}.xpn-dt{grid-area:dt;text-align:left!important}}
