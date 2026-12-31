@@ -601,3 +601,10 @@ html[data-theme=dark] .wid{--wl:#2A2A2A;--wl2:#1D1D1D}
 
 .ftn-card{margin-top:28px;max-width:380px;padding:16px 16px 12px}
 .ftn-wm{color:rgba(255,255,255,.09)!important;-webkit-mask-image:linear-gradient(180deg,#000 30%,rgba(0,0,0,.35) 90%);mask-image:linear-gradient(180deg,#000 30%,rgba(0,0,0,.35) 90%)}
+footer>div{padding-bottom:clamp(48px,6vw,88px)!important}
+footer .wm-box{position:absolute!important;inset:0!important;height:auto!important;margin:0!important;z-index:1;display:grid;place-items:center;transform:none!important}
+footer .wm.ftn-wm{position:relative!important;left:auto!important;bottom:auto!important;transform:none!important;animation:none!important;padding:0!important;font-size:min(24vw,390px)!important;line-height:1.3!important}
+@media (max-width:700px){footer .wm.ftn-wm{font-size:27vw!important}footer .wm .hi-stk{width:44px!important;left:-6px!important;top:-6px!important}}
+@media (min-width:701px){footer .wm .hi-stk{left:auto!important;top:auto!important;right:-10px!important;bottom:.12em!important;width:72px!important}}
+footer .wm.ftn-wm{-webkit-mask-image:none!important;mask-image:none!important;color:rgba(255,255,255,.075)!important}
+@media (max-width:700px){footer>div{padding-bottom:110px!important}}
