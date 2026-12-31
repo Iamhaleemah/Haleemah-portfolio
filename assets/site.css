@@ -733,3 +733,7 @@ footer.fdx-foot>.fdx{padding:36px 18px 118px!important;box-sizing:border-box}
 @media (min-width:1181px){.fdx-stage{min-height:800px!important}.fdx-mid{top:63%!important}.fdx .dc-clk{--y:66%!important}}
 @media (min-width:1181px){.fdx .dc-call{--x:61%!important;--y:13%!important}}
 @media (min-width:1181px) and (max-width:1340px){.fdx .dc-call{--x:62.5%!important;--y:30%!important}.fdx .dc-av{--x:78%!important}}
+.cal-ic{display:block;width:18px;height:18px;flex:none;border-radius:22%;box-shadow:0 0 0 1px rgba(255,255,255,.3)}
+.cal-ic-lg{width:30px;height:30px}
+html[data-theme=dark] .cal-ic{box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+html[data-theme=dark] .fdx .cal-ic{box-shadow:0 0 0 1px rgba(255,255,255,.3)}
