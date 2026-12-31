@@ -598,3 +598,6 @@ html[data-theme=dark] .wid{--wl:#2A2A2A;--wl2:#1D1D1D}
 .ftn-b :focus-visible,.ftn-links a:focus-visible{outline:2px solid #F0A6BD;outline-offset:3px}
 .ftn-wm{-webkit-mask-image:linear-gradient(180deg,#000 35%,rgba(0,0,0,.25) 88%);mask-image:linear-gradient(180deg,#000 35%,rgba(0,0,0,.25) 88%)}
 @media(max-width:700px){.ftn-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;width:100%}.ftn-b{min-height:46px;padding:0 18px;font-size:14px}}
+
+.ftn-card{margin-top:28px;max-width:380px;padding:16px 16px 12px}
+.ftn-wm{color:rgba(255,255,255,.09)!important;-webkit-mask-image:linear-gradient(180deg,#000 30%,rgba(0,0,0,.35) 90%);mask-image:linear-gradient(180deg,#000 30%,rgba(0,0,0,.35) 90%)}
