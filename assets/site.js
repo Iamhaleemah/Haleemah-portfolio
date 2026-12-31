@@ -126,10 +126,10 @@ bar.addEventListener('click',function(e){seekTo(e.clientX)});bar.addEventListene
 bar.addEventListener('keydown',function(e){if(!ctl)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();ctl.seek(Math.max(0,st.p/1000+(e.key==='ArrowRight'?5:-5)))}});
 c.querySelectorAll('button').forEach(function(b){b.addEventListener('pointerdown',function(e){e.stopPropagation()})});})();
 /* Kind words deck: front card shows, slides off, goes to the back; dots fill like a loader */
-(function(){var d=document.querySelector('.kwd');if(!d)return;var st=d.querySelector('.kwd-stack'),cs=[].slice.call(st.querySelectorAll('.kwg-c')),ds=[].slice.call(d.querySelectorAll('.kwd-dot')),n=cs.length,cur=0,T=5000,tm=null,left=T,t0=0,busy=false,red=matchMedia('(prefers-reduced-motion:reduce)').matches;
+(function(){var d=document.querySelector('.kwd');if(!d)return;var st=d.querySelector('.kwd-stack'),cs=[].slice.call(st.querySelectorAll('.kwg-c')),ds=[].slice.call(d.querySelectorAll('.kwd-dot')),n=cs.length,cur=0,T=3200,tm=null,left=T,t0=0,busy=false,red=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function fit(){var h=0;cs.forEach(function(c){c.style.height='auto';h=Math.max(h,c.offsetHeight)});cs.forEach(function(c){c.style.height=''});d.style.setProperty('--kh',h+'px')}
 function lay(){cs.forEach(function(c,i){var p=(i-cur+n)%n;c.dataset.p=p;c.setAttribute('aria-hidden',p?'true':'false')});ds.forEach(function(b,i){b.classList.toggle('on',i===cur);b.setAttribute('aria-current',i===cur?'true':'false')});var on=ds[cur]&&ds[cur].querySelector('i');if(on){on.style.animation='none';void on.offsetWidth;on.style.animation=''}}
-function go(to){if(busy||to===cur)return;busy=true;var f=cs[cur];f.classList.add('out');setTimeout(function(){cur=to;f.classList.remove('out');lay();busy=false;arm(T)},red?0:520)}
+function go(to){if(busy||to===cur)return;busy=true;var f=cs[cur];f.classList.add('out');setTimeout(function(){cur=to;f.classList.remove('out');lay();busy=false;arm(T)},red?0:420)}
 function next(){go((cur+1)%n)}
 function arm(ms){clearTimeout(tm);if(red||d.classList.contains('paused')||!vis)return;left=ms;t0=Date.now();tm=setTimeout(next,ms)}
 function pause(){if(d.classList.contains('paused'))return;d.classList.add('paused');clearTimeout(tm);left=Math.max(300,left-(Date.now()-t0))}
