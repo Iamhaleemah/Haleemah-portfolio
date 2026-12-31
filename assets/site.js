@@ -36,7 +36,7 @@ setTimeout(out,7000);
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.1});rv.forEach(function(el){io.observe(el)});}else rv.forEach(function(el){el.classList.add('in')});
   // services
   var svc=document.querySelectorAll('[data-svc]'),txt=document.querySelector('[data-svc-text]');
-  var scs=document.querySelectorAll('.wid .sc');function pick(b){svc.forEach(function(x){x.setAttribute('aria-selected',x===b)});if(txt)txt.textContent=b.dataset.text;scs.forEach(function(c){c.classList.toggle('on',c.dataset.sc===b.dataset.svc)});}
+  var scs=document.querySelectorAll('.wid .sc');function pick(b){svc.forEach(function(x){x.setAttribute('aria-selected',x===b);x.setAttribute('aria-expanded',x===b);x.parentNode.classList.toggle('open',x===b)});if(txt)txt.textContent=b.dataset.text;scs.forEach(function(c){c.classList.toggle('on',c.dataset.sc===b.dataset.svc)});}
   var cur=0,tm=null,vis=true,box=document.querySelector('.wid');
   function go(i){cur=(i+svc.length)%svc.length;pick(svc[cur]);}
   function loop(){clearTimeout(tm);if(!vis)return;tm=setTimeout(function(){go(cur+1);loop();},7000);}
