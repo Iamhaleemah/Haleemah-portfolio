@@ -742,3 +742,8 @@ html[data-theme=dark] .fdx .cal-ic{box-shadow:0 0 0 1px rgba(255,255,255,.3)}
 .fdx-short .fdx-stage{min-height:0!important;display:block!important}
 .fdx-short .fdx-mid{position:relative!important;left:auto!important;top:auto!important;transform:none!important;width:auto!important;padding:clamp(56px,8vw,110px) 0 clamp(20px,3vw,40px)!important;margin:0 auto}
 footer.fdx-foot>.fdx.fdx-short{padding-bottom:110px!important}
+.fdx-cp{min-width:0!important;width:46px;height:46px!important;padding:0!important;display:grid;place-items:center}
+.fdx-cp svg{grid-area:1/1;transition:opacity .2s,transform .2s}
+.fdx-cp .i-tk{opacity:0;transform:scale(.6)}
+.fdx-cp.ok .i-cp{opacity:0;transform:scale(.6)}.fdx-cp.ok .i-tk{opacity:1;transform:none}
+@media (max-width:374px){.fdx-cp{width:42px;height:42px!important}}
