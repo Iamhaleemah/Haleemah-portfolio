@@ -109,3 +109,5 @@ els.forEach(function(el){io.observe(el)});})();
  function whenEntered(fn){var h=document.documentElement;if(!h.classList.contains('ld'))return fn();var t=setInterval(function(){if(!h.classList.contains('ld')){clearInterval(t);fn()}},100)}
  whenEntered(lightUp);
 })();
+
+;(function(){document.querySelectorAll('.ask-q').forEach(function(b){b.addEventListener('click',function(){var it=b.parentNode,o=!it.classList.contains('open');document.querySelectorAll('.ask-it.open').forEach(function(x){x.classList.remove('open');x.firstChild.setAttribute('aria-expanded','false')});if(o){it.classList.add('open');b.setAttribute('aria-expanded','true')}})})})();

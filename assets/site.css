@@ -565,3 +565,22 @@ html[data-theme=dark] .wid{--wl:#2A2A2A;--wl2:#1D1D1D}
 @keyframes wfc2{0.0%{translate:50.0cqw 72.0cqw}6.9%{translate:25.6cqw 11.5cqw}14.4%{translate:29.1cqw 11.5cqw}18.2%{translate:17.5cqw 18.0cqw}21.9%{translate:18.8cqw 18.0cqw}25.7%{translate:48.9cqw 18.0cqw}31.5%{translate:51.6cqw 18.0cqw}35.3%{translate:69.5cqw 18.0cqw}39.0%{translate:70.8cqw 18.0cqw}42.8%{translate:24.0cqw 59.0cqw}47.3%{translate:24.0cqw 28.0cqw}51.0%{translate:24.0cqw 60.5cqw}55.5%{translate:50.0cqw 28.0cqw}59.2%{translate:24.0cqw 62.0cqw}63.7%{translate:76.0cqw 28.0cqw}67.5%{translate:26.0cqw 59.0cqw}72.0%{translate:24.0cqw 42.5cqw}75.7%{translate:26.0cqw 60.5cqw}80.2%{translate:50.0cqw 42.5cqw}83.9%{translate:26.0cqw 62.0cqw}88.4%{translate:76.0cqw 42.5cqw}92.2%{translate:50.0cqw 28.0cqw}95.4%{translate:50.0cqw 28.0cqw}98.6%{translate:50.0cqw 28.0cqw}100%{translate:50.0cqw 28.0cqw}}
 @keyframes wfc3{0.0%{translate:50.0cqw 72.0cqw}6.3%{translate:66.6cqw 9.5cqw}13.1%{translate:70.1cqw 9.5cqw}16.5%{translate:28.0cqw 28.0cqw}18.9%{translate:28.0cqw 28.0cqw}22.3%{translate:54.0cqw 16.0cqw}25.7%{translate:84.0cqw 24.0cqw}29.1%{translate:75.3cqw 19.9cqw}35.4%{translate:79.5cqw 19.9cqw}38.8%{translate:36.0cqw 45.5cqw}41.2%{translate:36.0cqw 45.5cqw}44.6%{translate:54.0cqw 27.0cqw}48.0%{translate:84.0cqw 35.0cqw}51.4%{translate:75.3cqw 30.9cqw}57.7%{translate:79.5cqw 30.9cqw}61.1%{translate:28.0cqw 61.5cqw}63.5%{translate:28.0cqw 61.5cqw}66.9%{translate:54.0cqw 38.0cqw}70.3%{translate:84.0cqw 46.0cqw}73.7%{translate:74.4cqw 41.9cqw}79.7%{translate:78.4cqw 41.9cqw}83.1%{translate:84.0cqw 20.0cqw}86.0%{translate:84.0cqw 20.0cqw}89.4%{translate:84.0cqw 31.0cqw}92.3%{translate:84.0cqw 31.0cqw}95.7%{translate:84.0cqw 42.0cqw}98.6%{translate:84.0cqw 42.0cqw}100%{translate:84.0cqw 42.0cqw}}
 @keyframes wfc4{0.0%{translate:50.0cqw 72.0cqw}6.1%{translate:4.0cqw 12.0cqw}9.7%{translate:20.0cqw 23.0cqw}13.0%{translate:14.3cqw 17.5cqw}17.3%{translate:16.6cqw 17.5cqw}19.6%{translate:12.0cqw 23.0cqw}23.9%{translate:31.0cqw 40.0cqw}27.2%{translate:23.0cqw 40.0cqw}30.8%{translate:39.0cqw 51.0cqw}34.1%{translate:30.6cqw 45.5cqw}37.4%{translate:32.1cqw 45.5cqw}39.7%{translate:31.0cqw 40.0cqw}44.0%{translate:50.0cqw 23.0cqw}47.3%{translate:42.0cqw 12.0cqw}50.8%{translate:58.0cqw 23.0cqw}54.1%{translate:49.6cqw 17.5cqw}57.4%{translate:51.1cqw 17.5cqw}59.8%{translate:50.0cqw 23.0cqw}64.0%{translate:69.0cqw 40.0cqw}67.3%{translate:61.0cqw 40.0cqw}70.9%{translate:77.0cqw 51.0cqw}74.2%{translate:71.3cqw 45.5cqw}78.5%{translate:73.5cqw 45.5cqw}80.8%{translate:69.0cqw 40.0cqw}85.1%{translate:84.0cqw 23.0cqw}88.4%{translate:80.0cqw 12.0cqw}92.0%{translate:84.0cqw 23.0cqw}95.3%{translate:84.0cqw 17.5cqw}98.6%{translate:84.0cqw 17.5cqw}100%{translate:84.0cqw 17.5cqw}}
+.ask-wrap{max-width:1160px;margin:0 auto;display:flex;flex-wrap:wrap;gap:40px 64px;align-items:flex-start}
+.ask-l{flex:1 1 300px;min-width:0}
+.ask-l h2{margin:0 0 14px;font-size:clamp(30px,3.4vw,40px);font-weight:500;letter-spacing:-.04em;line-height:1.08}
+.ask-l p{margin:0;max-width:340px;color:var(--ink2);font-size:16px;line-height:1.5}
+.ask-list{flex:1.6 1 460px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.ask-it{border-radius:16px;background:var(--tile);transition:background .3s,box-shadow .3s}
+.ask-it.open{background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--line)}
+.ask-q{display:flex;align-items:center;gap:16px;width:100%;padding:20px 24px;border:0;background:transparent;cursor:pointer;text-align:left;font:500 18px/1.35 Geist,sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.ask-q span{flex:1}
+.ask-x{position:relative;width:14px;height:14px;flex:none}
+.ask-x:before,.ask-x:after{content:"";position:absolute;left:0;top:6.25px;width:14px;height:1.5px;border-radius:2px;background:currentColor;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.ask-x:after{transform:rotate(90deg)}
+.ask-it.open .ask-x:after{transform:rotate(0)}
+.ask-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1)}
+.ask-a>div{overflow:hidden}
+.ask-a p{margin:0;padding:0 24px 20px;color:var(--ink2);font-size:16px;line-height:1.55}
+.ask-a a{color:var(--ink);text-underline-offset:3px}
+.ask-it.open .ask-a{grid-template-rows:1fr}
+@media(max-width:480px){.ask-q{padding:18px 20px;font-size:17px}.ask-a p{padding:0 20px 18px;font-size:15px}}
