@@ -456,21 +456,29 @@ html.ld .site .up{animation-play-state:paused}
 
 @media (prefers-reduced-motion:reduce){.hk,.hk i{transition:none}}
 
-.svc-list{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;padding-top:72px;border-top:0}
-.svc-it{border-bottom:1px solid var(--line,rgba(127,127,127,.22))}
-.svc-it:first-child{border-top:1px solid var(--line,rgba(127,127,127,.22))}
-.svc{display:flex;align-items:center;gap:16px;width:100%;min-height:64px;padding:14px 0;border:0;background:transparent;cursor:pointer;font-family:Geist,sans-serif;text-align:left;color:var(--svc-off);transition:color .3s}
-.svc-n{font-size:13px;font-weight:500;letter-spacing:0;color:var(--ink2);width:24px;flex:none}
-.svc-t{flex:1;font-size:clamp(26px,2.8vw,36px);font-weight:500;letter-spacing:-.04em;line-height:1.2}
-.svc-x{position:relative;width:16px;height:16px;flex:none;margin-right:4px}
-.svc-x:before,.svc-x:after{content:"";position:absolute;left:0;top:7.25px;width:16px;height:1.5px;border-radius:2px;background:currentColor;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.svc-x:after{transform:rotate(90deg)}
-.svc[aria-expanded=true]{color:var(--ink)}
-.svc[aria-expanded=true] .svc-x:after{transform:rotate(0)}
+.svc-wrap{max-width:1160px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:48px}
+.svc-l{flex:1 1 420px;min-width:0}
+.svc-r{flex:1.15 1 480px;min-width:0}
+.svc-r .wid{border-radius:24px}
+.svc-list{display:flex;flex-direction:column;gap:10px}
+.svc-it{position:relative;border-radius:16px;background:var(--tile,#F4F4F5);transition:background .35s}
+.svc{display:block;width:100%;padding:22px 26px;border:0;background:transparent;cursor:pointer;font-family:Geist,sans-serif;text-align:left;color:var(--svc-off);transition:color .3s}
+.svc-t{display:block;font-size:clamp(20px,2vw,26px);font-weight:500;letter-spacing:-.03em;line-height:1.2}
+.svc-it.open{background:var(--bg)}
+.svc-it.open .svc{color:var(--ink);padding-bottom:6px}
 @media(hover:hover){.svc:hover{color:var(--ink)}}
 .svc-d{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
 .svc-d>div{overflow:hidden}
-.svc-d p{margin:0;padding:0 40px 22px 40px;color:var(--ink2);font-size:16px;line-height:1.55;opacity:0;transition:opacity .3s}
+.svc-d p{margin:0;padding:0 26px 22px;color:var(--ink2);font-size:16px;line-height:1.5;opacity:0;transition:opacity .3s}
 .svc-it.open .svc-d{grid-template-rows:1fr}
 .svc-it.open .svc-d p{opacity:1;transition-delay:.1s}
-@media(max-width:860px){.svc-list{padding-top:0}}
+.svc-pg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;opacity:0;transition:opacity .3s}
+.svc-pg rect{x:2px;y:2px;width:calc(100% - 4px);height:calc(100% - 4px);rx:15px;fill:none;stroke-width:4px}
+.svc-it.open .svc-pg{opacity:1}
+.svc-it.open{box-shadow:inset 0 0 0 4px var(--line)}
+.svc-it.open .svc-pg rect{stroke:var(--svc-off);stroke-dasharray:100 100;stroke-dashoffset:100}
+.svc-it.run .svc-pg rect{animation:svcpg 7s linear forwards}
+.svc-list.paused .svc-pg rect{animation-play-state:paused}
+@keyframes svcpg{to{stroke-dashoffset:0}}
+@media(max-width:900px){.svc-wrap{gap:28px}}
+@media(max-width:480px){.svc{padding:18px 20px}.svc-d p{padding:0 20px 18px;font-size:15px}}
