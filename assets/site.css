@@ -480,7 +480,7 @@ html.ld .site .up{animation-play-state:paused}
 .svc-it.run .svc-pg rect{animation:svcpg 7s linear forwards}
 .svc-list.paused .svc-pg rect{animation-play-state:paused}
 @keyframes svcpg{to{stroke-dashoffset:0}}
-@media(max-width:900px){.svc-wrap{gap:28px}}
+@media(max-width:900px){.svc-wrap{gap:0}.svc-l{display:contents}.svc-l>svg{order:1}.svc-l>h2{order:2;width:100%}.svc-r{order:3;flex:1 1 100%;margin-bottom:24px}.svc-list{order:4;flex:1 1 100%}}
 @media(max-width:480px){.svc{padding:18px 20px}.svc-d p{padding:0 20px 18px;font-size:15px}}
 
 .wid .cap{position:absolute;right:4cqw;bottom:4cqw;z-index:4;display:flex;align-items:center;gap:1.8cqw;padding:1.6cqw 3cqw 1.6cqw 1.6cqw;border-radius:2.6cqw;background:var(--sf);border:1px solid var(--line);box-shadow:0 1.8cqw 4.5cqw rgba(20,20,40,.16);font-family:Geist,sans-serif;opacity:0;translate:0 4cqw;transition:opacity .5s,translate .7s cubic-bezier(.16,1,.3,1)}
