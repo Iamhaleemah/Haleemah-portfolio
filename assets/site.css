@@ -723,3 +723,13 @@ footer.fdx-foot>.fdx{padding:36px 18px 118px!important;box-sizing:border-box}
 @media (max-width:699px){.fdx .dc-pol{order:1}.fdx .dc-av{order:2}.fdx .dc-call{order:3}.fdx .dc-clk{order:4}.fdx .dc-cv{order:5}.fdx .dc-x{order:6}.fdx .dc-call,.fdx .dc-clk,.fdx .dc-cv,.fdx .dc-x{min-height:0}}
 @media (min-width:1181px){.fdx .dc-call,.fdx .dc-clk{width:200px!important;min-height:84px}.fdx .dc-cv,.fdx .dc-x{width:180px!important;min-height:72px}.dc-mu .mu-hd{position:absolute;top:10px;right:14px;margin:0}.dc-mu .mu-emb{margin-top:16px}}
 @media (max-width:1180px){.fdx .dc,.fdx-mail{transform:none!important;rotate:none!important}}
+/* YouTube player: kept visible and at least 200px tall (YouTube API policy) */
+.fdx .dc-mu{width:380px!important}
+.mu-emb.mu-yt{height:auto;aspect-ratio:16/9;min-height:200px;background:#000}
+.mu-emb.mu-yt iframe{position:absolute;inset:0;width:100%!important;height:100%!important;border-radius:12px}
+@media (min-width:1181px){.fdx .dc-mu{--y:0%!important;--x:25%!important}.fdx-mid{top:60%}}
+@media (max-width:1180px){.fdx .dc-mu{width:auto!important}}
+.mu-emb.mu-yt{aspect-ratio:auto!important;height:200px!important;width:100%;min-height:0}
+@media (min-width:1181px){.fdx-stage{min-height:800px!important}.fdx-mid{top:63%!important}.fdx .dc-clk{--y:66%!important}}
+@media (min-width:1181px){.fdx .dc-call{--x:61%!important;--y:13%!important}}
+@media (min-width:1181px) and (max-width:1340px){.fdx .dc-call{--x:62.5%!important;--y:30%!important}.fdx .dc-av{--x:78%!important}}
