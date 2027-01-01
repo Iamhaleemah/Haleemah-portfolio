@@ -52,7 +52,7 @@ a:hover .roll>span,button:hover .roll>span{transform:translateY(-100%)}
 </style>
 
 <link rel="stylesheet" href="assets/vendor/lenis.css">
-<link rel="stylesheet" href="assets/site.css?v=20270101d">
+<link rel="stylesheet" href="assets/site.css?v=20270101e">
 </head>
 <body>
 <div id="ld" aria-hidden="true"><div class="ldC-sq"><img src="assets/ld/astra.jpg?v=2" alt="" decoding="async"><img src="assets/ld/aantv.jpg?v=3" alt="" decoding="async"><img src="assets/ld/foodmenu.jpg?v=2" alt="" decoding="async"><img src="assets/ld/maisonozo.jpg?v=2" alt="" decoding="async"><img src="assets/ld/novaro.jpg?v=2" alt="" decoding="async"><img src="assets/ld/foodbridge.jpg?v=2" alt="" decoding="async"><img src="assets/ld/ridenow.jpg?v=2" alt="" decoding="async"><img src="assets/ld/nexus.jpg?v=2" alt="" decoding="async"></div><div class="ldC-col"><img src="assets/ld/astra.jpg?v=2" alt="" style="--i:0;--d:3.5"><img src="assets/ld/aantv.jpg?v=3" alt="" style="--i:1;--d:2.5"><img src="assets/ld/foodmenu.jpg?v=2" alt="" style="--i:2;--d:1.5"><img src="assets/ld/maisonozo.jpg?v=2" alt="" style="--i:3;--d:0.5"><img src="assets/ld/novaro.jpg?v=2" alt="" style="--i:4;--d:0.5"><img src="assets/ld/foodbridge.jpg?v=2" alt="" style="--i:5;--d:1.5"><img src="assets/ld/ridenow.jpg?v=2" alt="" style="--i:6;--d:2.5"><img src="assets/ld/nexus.jpg?v=2" alt="" style="--i:7;--d:3.5"></div></div>
@@ -149,17 +149,24 @@ a:hover .roll>span,button:hover .roll>span{transform:translateY(-100%)}
 <div class="gb-in">
 <div class="ask-l"><svg width="48" height="48" aria-hidden="true" style="transform: rotate(-12deg)"><use href="#lily"></use></svg><h2>Guest<br>book</h2></div>
 <p class="gb-sub">Stopped by? Leave a little note on my wall.</p>
-<div class="gb-grid">
-<form class="gb-form gb-pink" novalidate>
-<label class="gb-f"><span>Your name</span><input name="name" maxlength="40" autocomplete="name" required placeholder="Your name"></label>
-<label class="gb-f"><span>Your note</span><textarea name="msg" maxlength="240" rows="3" required placeholder="Say hi, share a thought, anything nice…"></textarea><small class="gb-count">0/240</small></label>
+<div class="gb-board">
+<form class="gb-form" novalidate>
+<div class="gb-paper gb-pink">
+<i class="gb-tape" aria-hidden="true"></i>
+<div class="gb-tabs" role="tablist"><button type="button" class="gb-tab on" data-tab="write" role="tab" aria-selected="true">Write</button><button type="button" class="gb-tab" data-tab="doodle" role="tab" aria-selected="false">Doodle</button></div>
+<label class="gb-f gb-txt"><span class="vh">Your note</span><textarea name="msg" maxlength="240" required placeholder="Write something nice…"></textarea></label>
+<div class="gb-pad" hidden><canvas width="480" height="300" aria-label="Doodle pad, draw with your mouse or finger"></canvas><button type="button" class="gb-clear">Clear</button></div>
+<div class="gb-sign"><span aria-hidden="true">—</span><label class="gb-f"><span class="vh">Your name</span><input name="name" maxlength="40" autocomplete="name" required placeholder="your name"></label><small class="gb-count">0/240</small></div>
 <label class="gb-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-<fieldset class="gb-cols"><legend>Note colour</legend><label class="gb-sw gb-pink"><input type="radio" name="color" value="pink" checked><span>Pink</span></label><label class="gb-sw gb-yellow"><input type="radio" name="color" value="yellow"><span>Yellow</span></label><label class="gb-sw gb-mint"><input type="radio" name="color" value="mint"><span>Mint</span></label><label class="gb-sw gb-lilac"><input type="radio" name="color" value="lilac"><span>Lilac</span></label><label class="gb-sw gb-peach"><input type="radio" name="color" value="peach"><span>Peach</span></label></fieldset>
-<div class="gb-dw"><button type="button" class="gb-dbtn" aria-expanded="false">Add a doodle</button><div class="gb-pad" hidden><canvas width="480" height="280" aria-label="Doodle pad, draw with your mouse or finger"></canvas><button type="button" class="gb-clear">Clear</button></div></div>
+</div>
+<div class="gb-bar">
+<fieldset class="gb-cols"><legend class="vh">Note colour</legend><label class="gb-sw gb-pink"><input type="radio" name="color" value="pink" checked><span>Pink</span></label><label class="gb-sw gb-yellow"><input type="radio" name="color" value="yellow"><span>Yellow</span></label><label class="gb-sw gb-mint"><input type="radio" name="color" value="mint"><span>Mint</span></label><label class="gb-sw gb-lilac"><input type="radio" name="color" value="lilac"><span>Lilac</span></label><label class="gb-sw gb-peach"><input type="radio" name="color" value="peach"><span>Peach</span></label></fieldset>
+<button type="submit" class="gb-send">Stick it <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg></button>
+</div>
+<p class="gb-msg" role="status" aria-live="polite"></p>
 <p class="gb-legal">Your note goes on the wall straight away, and anyone visiting can see it. Only your name, note and doodle are saved.</p>
-<div class="gb-act"><button type="submit" class="gb-send">Stick it on the wall</button><span class="gb-msg" role="status" aria-live="polite"></span></div>
 </form>
-<div class="gb-wall" aria-live="polite"><p class="gb-empty">No notes yet. Be the first to sign.</p></div>
+<div class="gb-wall" aria-live="polite"><div class="gb-empty"><i></i><i></i><i><span>Your note<br>could be here</span></i></div></div>
 </div>
 </div>
 </section>
@@ -194,6 +201,6 @@ a:hover .roll>span,button:hover .roll>span{transform:translateY(-100%)}
 
 <div id="sp" aria-hidden="true"></div>
 <script src="assets/vendor/lenis.min.js"></script>
-<script src="assets/site.js?v=20270101d"></script>
+<script src="assets/site.js?v=20270101e"></script>
 </body>
 </html>
