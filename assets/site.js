@@ -140,26 +140,4 @@ ds.forEach(function(b,i){b.addEventListener('click',function(){go(i)})});
 st.addEventListener('mouseenter',pause);st.addEventListener('mouseleave',resume);
 var sx=null;st.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;pause()},{passive:true});st.addEventListener('touchend',function(e){if(sx!==null){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(dx<0?(cur+1)%n:(cur-1+n)%n);}sx=null;setTimeout(resume,1200)},{passive:true});
 fit();lay();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);if(!('IntersectionObserver' in window))arm(T);})();
-/* Guest book (About): write on a live sticky note; notes go on the wall straight away */
-(function(){var g=document.getElementById('guestbook');if(!g)return;var f=g.querySelector('.gb-form'),paper=g.querySelector('.gb-paper'),wall=g.querySelector('.gb-wall'),st=g.querySelector('.gb-msg'),send=g.querySelector('.gb-send'),ta=f.querySelector('textarea'),cnt=g.querySelector('.gb-count'),t0=Date.now(),drew=false,API='/api/guestbook',CL=['pink','yellow','mint','lilac','peach'];
-var R=[-3,2,-1.5,3,-2.5,1.5,-1,2.5],TR=[-4,3,-6,2,5,-2];
-function note(n,i){var d=document.createElement('figure');d.className='gb-note gb-'+(CL.indexOf(n.color)>-1?n.color:'pink');d.style.setProperty('--r',R[i%R.length]+'deg');d.style.setProperty('--tr',TR[i%TR.length]+'deg');var p=document.createElement('p');p.textContent=n.msg;d.appendChild(p);if(n.doodle&&/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(n.doodle)){var im=new Image();im.alt='Doodle by '+n.name;im.src=n.doodle;im.loading='lazy';d.appendChild(im)}var b=document.createElement('b');b.textContent=n.name;d.appendChild(b);if(n.at){var tm=document.createElement('time');tm.dateTime=n.at;try{tm.textContent=new Date(n.at).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}catch(e){}d.appendChild(tm)}return d}
-function closed(){g.classList.add('closed');send.disabled=true;st.textContent='The guest book opens very soon.';}
-function render(list,fresh){wall.textContent='';list.forEach(function(n,i){var d=note(n,i);if(fresh&&i===0)d.classList.add('gb-new');wall.appendChild(d)})}
-var notes=[];
-function load(){fetch(API,{headers:{Accept:'application/json'},cache:'no-store'}).then(function(r){if(r.status===503){closed();return null}return r.json()}).then(function(j){if(!j||!j.notes)return;notes=j.notes;if(notes.length)render(notes)}).catch(function(){closed()})}load();
-ta.addEventListener('input',function(){cnt.textContent=ta.value.length+'/240'});
-f.querySelectorAll('input[name=color]').forEach(function(r){r.addEventListener('change',function(){paper.className='gb-paper gb-'+r.value})});
-var pad=g.querySelector('.gb-pad'),txt=g.querySelector('.gb-txt'),cv=pad.querySelector('canvas'),cx=cv.getContext('2d'),down=false,last=null,tabs=g.querySelectorAll('.gb-tab');
-function tab(t){tabs.forEach(function(b){var on=b.dataset.tab===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});pad.hidden=t!=='doodle';txt.hidden=t==='doodle';(t==='doodle'?cv:ta).focus({preventScroll:true})}
-tabs.forEach(function(b){b.addEventListener('click',function(){tab(b.dataset.tab)})});
-g.querySelector('.gb-clear').addEventListener('click',function(){cx.clearRect(0,0,cv.width,cv.height);drew=false});
-function pt(e){var r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]}
-cv.addEventListener('pointerdown',function(e){down=true;last=pt(e);cv.setPointerCapture(e.pointerId);cx.lineCap='round';cx.lineJoin='round';cx.lineWidth=5;cx.strokeStyle='#060606';cx.beginPath();cx.arc(last[0],last[1],2.5,0,7);cx.fillStyle='#060606';cx.fill();drew=true});
-cv.addEventListener('pointermove',function(e){if(!down)return;var p=pt(e);cx.beginPath();cx.moveTo(last[0],last[1]);cx.lineTo(p[0],p[1]);cx.stroke();last=p});
-['pointerup','pointercancel','pointerleave'].forEach(function(ev){cv.addEventListener(ev,function(){down=false})});
-function small(){var c=document.createElement('canvas');c.width=240;c.height=150;c.getContext('2d').drawImage(cv,0,0,240,150);return c.toDataURL('image/png')}
-f.addEventListener('submit',function(e){e.preventDefault();if(send.disabled)return;var name=f.elements['name'].value.trim(),msg=ta.value.trim();if(msg.length<2){st.textContent='Write a short note first.';tab('write');return}if(!name){st.textContent='Sign it with your name.';f.elements['name'].focus();return}
-var body={name:name,msg:msg,color:(f.querySelector('input[name=color]:checked')||{}).value,website:f.elements['website'].value,t:t0};if(drew)body.doodle=small();
-send.disabled=true;st.textContent='Sticking…';fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){return[r.status,j]})}).then(function(a){if(a[0]===200){f.reset();cnt.textContent='0/240';paper.className='gb-paper gb-pink';cx.clearRect(0,0,cv.width,cv.height);drew=false;tab('write');ta.blur();st.textContent='Thank you! Your note is on the wall.';t0=Date.now();if(a[1].note){notes.unshift(a[1].note);render(notes,true)}else load()}else if(a[0]===503&&a[1].setup){closed()}else{st.textContent=a[1].error||'Something went wrong. Please try again.'}send.disabled=g.classList.contains('closed')}).catch(function(){st.textContent='Could not send. Check your connection and try again.';send.disabled=false})});
-})();
+
