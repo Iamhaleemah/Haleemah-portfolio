@@ -877,3 +877,91 @@ html[data-theme=dark] .abx-fr-b{background:#1E1418 radial-gradient(circle,rgba(2
 @media (max-width:900px){.abx{padding-top:24px}.abx-hero{grid-template-columns:1fr;min-height:0;text-align:center;gap:20px}.abx-p{margin-left:auto;margin-right:auto}.abx-tags{justify-content:center}.abx-art{height:330px;max-width:360px;width:100%;margin:0 auto}.abx-back{left:6%;top:6%}.abx-front{left:auto;right:4%;top:10%}.abx-hi{left:4%;top:74%}.abx-fr{width:170px}.abx-pol{width:200px}
 .abx-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.abx-c{min-height:180px;padding:18px;border-radius:20px}.abx-ic{top:16px;left:16px;width:40px;height:40px}.abx-flag{top:20px;right:16px;width:44px;height:30px}.abx-vy{top:14px;left:14px;width:52px;height:52px}.abx-eq{top:22px;right:18px}.abx-food,.abx-story{min-height:170px}.abx-food .abx-l{margin-bottom:14px}.abx-plates{gap:8px}.abx-plates li{font-size:15px;padding:6px 12px 6px 6px}.abx-plates span{width:34px;height:34px}.abx-plates svg{width:20px;height:20px}}
 @media (prefers-reduced-motion:reduce){.abx-vy,.abx-eq b{animation:none}}
+
+/* About refine (2027-01-01b) */
+.abx{padding-bottom:100px}
+.abx-hero{min-height:0;padding:clamp(24px,5vw,72px) 0 0}
+.abx-art{height:clamp(380px,36vw,500px)}
+.abx-pol{width:clamp(230px,22vw,300px)}
+.abx-fr{width:clamp(200px,19vw,270px)}
+.abx-tape{position:absolute;top:-13px;left:50%;width:76px;height:26px;margin-left:-38px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.25) 0 4px,transparent 4px 8px),rgba(246,183,204,.8);transform:rotate(-7deg);border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.abx-pol{position:relative}
+.abx-more{margin-top:clamp(72px,9vw,128px)}
+.abx-h2{margin-bottom:28px}
+.abx-grid{gap:14px}
+.abx-c{min-height:270px;padding:22px 24px 24px;border-radius:28px;background:#F6F4F2;box-shadow:none;justify-content:space-between;gap:18px}
+.abx-home,.abx-agri,.abx-tv{background:#F6F4F2;box-shadow:none}
+.abx-food{background:#F6F4F2}
+.abx-story{background:#FBE6ED}
+.abx-l{margin:0 0 6px;font-size:13px;letter-spacing:.02em}
+.abx-t{font-size:clamp(24px,2.1vw,30px)}
+.abx-vis{position:relative;flex:1;display:flex;align-items:center;justify-content:center;min-height:120px}
+.abx-txt{position:relative;z-index:1}
+/* Nigeria: big flag with a soft shine */
+.abx-flagbig{position:relative;display:flex;width:128px;height:86px;border-radius:12px;overflow:hidden;transform:rotate(-6deg);box-shadow:0 0 0 1px rgba(6,6,6,.08),0 18px 30px -16px rgba(0,0,0,.35);transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.abx-flagbig b{flex:1;background:#118A4E}.abx-flagbig b:nth-child(2){background:#fff}
+.abx-flagbig s{position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%);background-size:250% 100%;animation:abxshine 4.5s ease-in-out infinite}
+@keyframes abxshine{0%,55%{background-position:150% 0}100%{background-position:-100% 0}}
+@media (hover:hover){.abx-home:hover .abx-flagbig{transform:rotate(2deg) scale(1.05)}}
+/* Agriculture: sprouts grow in */
+.abx-field{align-items:flex-end;gap:22px;padding-bottom:6px}
+.abx-field:after{content:"";position:absolute;left:8%;right:8%;bottom:0;height:10px;border-radius:999px;background:#E4D9CC}
+.abx-sp{position:relative;display:block;width:4px;height:calc(var(--h)*1px);border-radius:4px;background:#2F9E5B;transform-origin:bottom;transform:scaleY(0);transition:transform .9s cubic-bezier(.34,1.4,.64,1) var(--dl)}
+.abx-sp b{position:absolute;top:2px;width:28px;height:15px;background:#4CC07A;border-radius:0 100% 0 100%;opacity:0;transition:opacity .4s calc(var(--dl) + .6s)}
+.abx-sp b:first-child{right:2px;transform:rotate(-24deg);transform-origin:right bottom}
+.abx-sp b:last-child{left:2px;top:12px;transform:scaleX(-1) rotate(-24deg);transform-origin:left bottom;background:#38AD69}
+.abx-c.sr-in .abx-sp,.abx-c:not(.sr) .abx-sp{transform:scaleY(1)}.abx-c.sr-in .abx-sp b,.abx-c:not(.sr) .abx-sp b{opacity:1}
+/* Food: three plates */
+.abx-txt-top .abx-t{max-width:18ch}
+.abx-food .abx-l{margin-bottom:6px}
+.abx-plates{margin:0;gap:clamp(14px,2vw,28px);flex-wrap:nowrap;justify-content:flex-start}
+.abx-plates li{flex-direction:column;gap:10px;padding:0;background:none;border-radius:0;font-size:15px}
+.abx-plates li b{font-weight:500}
+.abx-plates .abx-plate{width:clamp(76px,7vw,96px);height:clamp(76px,7vw,96px);border-radius:50%;background:#fff;box-shadow:inset 0 0 0 8px #FBF1E9,0 14px 24px -16px rgba(120,60,20,.45);color:#C2561F;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.abx-plates li:nth-child(2) .abx-plate{color:#D0577F}.abx-plates li:nth-child(3) .abx-plate{color:#B88A12}
+.abx-plates .abx-plate svg{width:34px;height:34px}
+@media (hover:hover){.abx-plates li:hover .abx-plate{transform:translateY(-6px) rotate(-8deg)}}
+/* Story */
+.abx-story{justify-content:flex-end}
+.abx-qm{position:absolute;top:18px;left:22px;font:600 120px/.8 Geist,sans-serif;height:64px;overflow:hidden;color:#D0577F}
+.abx-sig{position:absolute;right:26px;top:26px;font:400 40px/1 'Alex Brush',cursive;color:#060606;opacity:.75;transform:rotate(-6deg)}
+.abx-q{max-width:18ch}
+/* K-dramas: tiny screen */
+.abx-scr{position:relative;width:min(100%,170px);aspect-ratio:16/10;border-radius:14px;background:linear-gradient(135deg,#2A1E3F,#141018);box-shadow:0 0 0 6px #fff,0 18px 30px -16px rgba(40,20,60,.5);display:flex;align-items:center;justify-content:center}
+.abx-play{width:0;height:0;border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.abx-bar{position:absolute;left:12px;right:12px;bottom:10px;height:3px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden}
+.abx-bar b{display:block;height:100%;width:100%;background:#F0A6BD;transform-origin:left;animation:abxprog 9s linear infinite}
+@keyframes abxprog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (hover:hover){.abx-tv:hover .abx-play{transform:scale(1.25)}}
+/* Music */
+.abx-music{background:#121212}
+.abx-music .abx-vis{justify-content:flex-start;align-items:flex-start}
+.abx-vy{position:relative;top:auto;left:auto;width:78px;height:78px}
+.abx-eq{top:6px;right:0}
+.anim-off .abx-flagbig s,.anim-off .abx-bar b{animation-play-state:paused}
+/* dark theme */
+html[data-theme=dark] .abx-c,html[data-theme=dark] .abx-home,html[data-theme=dark] .abx-agri,html[data-theme=dark] .abx-food,html[data-theme=dark] .abx-tv{background:#121212;box-shadow:none}
+html[data-theme=dark] .abx-story{background:#24121A}
+html[data-theme=dark] .abx-sig{color:#fff;opacity:.6}
+html[data-theme=dark] .abx-field:after{background:#2A241E}
+html[data-theme=dark] .abx-plates .abx-plate{background:#1E1E1E;box-shadow:inset 0 0 0 8px #262626,0 14px 24px -16px rgba(0,0,0,.6)}
+html[data-theme=dark] .abx-plates li:nth-child(1) .abx-plate{color:#F08A55}html[data-theme=dark] .abx-plates li:nth-child(3) .abx-plate{color:#E8BE45}
+html[data-theme=dark] .abx-scr{box-shadow:0 0 0 6px #262626,0 18px 30px -16px rgba(0,0,0,.6)}
+html[data-theme=dark] .abx-flagbig{box-shadow:0 0 0 1px rgba(255,255,255,.12),0 18px 30px -16px rgba(0,0,0,.6)}
+html[data-theme=dark] .abx-music{background:#1C1C1C}
+html[data-theme=dark] .abx-tape{background:rgba(240,166,189,.55)}
+@media (max-width:900px){
+.abx-hero{padding-top:8px}.abx-art{height:350px}.abx-pol{width:210px}.abx-fr{width:175px}
+.abx-more{margin-top:64px}
+.abx-c{min-height:210px;padding:16px 18px 18px;border-radius:22px;gap:12px}
+.abx-vis{min-height:90px}
+.abx-flagbig{width:96px;height:64px;border-radius:10px}
+.abx-field{gap:16px}.abx-sp{height:calc(var(--h)*.8px)}
+.abx-food .abx-plates{gap:12px;justify-content:space-between}.abx-plates .abx-plate{width:68px;height:68px;box-shadow:inset 0 0 0 6px #FBF1E9,0 12px 20px -14px rgba(120,60,20,.45)}.abx-plates .abx-plate svg{width:28px;height:28px}.abx-plates li{font-size:14px;flex:1;min-width:0}
+html[data-theme=dark] .abx-plates .abx-plate{box-shadow:inset 0 0 0 6px #262626}
+.abx-story{min-height:220px}.abx-qm{font-size:96px;height:52px;top:16px;left:16px}.abx-sig{font-size:32px;right:18px;top:20px}
+.abx-scr{width:100%;border-radius:12px;box-shadow:0 0 0 5px #fff,0 14px 24px -14px rgba(40,20,60,.5)}
+.abx-vy{width:60px;height:60px}.abx-eq{top:4px;right:0}
+}
+@media (prefers-reduced-motion:reduce){.abx-flagbig s,.abx-bar b{animation:none}.abx-sp{transition:none}}
+html[data-theme=dark] .abx-plates li{background:none}
